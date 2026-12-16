@@ -11,3 +11,15 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .step{scroll-margin:20px}.step h3{margin:0;font-size:19px}.route{display:grid;grid-template-columns:repeat(4,1fr);background:#141a1c;border-radius:8px;gap:12px;padding:12px}.route a{position:relative;color:#b9c9cd;text-decoration:none;text-align:center;padding:10px 3px;border-radius:6px;line-height:1.28;font-size:14px;display:flex;align-items:center;flex-direction:column;justify-content:center;overflow-wrap:anywhere;min-width:0}.route a:hover{background:#324144}.route a.here{background:#533427;color:#ffaf8a;font-weight:700;box-shadow:inset 0 0 0 1px #e7764b}.route a+a:before{content:'›';position:absolute;left:-10px;color:#8da2aa;font-size:22px}.route svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;margin-bottom:8px}.tile .flex span:last-child{margin-left:0}.step .photo img{background:#141a1c}.step h3 strong{font-variant-numeric:tabular-nums}
 @media(max-width:600px){.route{padding:5px;gap:9px}.route a{font-size:11.5px;padding:7px 2px}.route a+a:before{left:-7px;font-size:16px}.route svg{width:28px;height:28px}.hero p{font-size:14px}.step{padding:12px}}
+.mapLink{background:#ff7950;color:#141818;border:0;white-space:nowrap}
+#island .row{margin:15px 0 8px}#island p{color:var(--muted);font-size:14px}
+#viewport{overflow:auto;max-height:72vh;max-height:72dvh;border:1px solid var(--line);border-radius:10px;background:#102633;overscroll-behavior:contain}
+#islandMap{position:relative;aspect-ratio:1383/1097}
+#islandMap img{width:100%;height:100%;display:block}
+.pin{position:absolute;height:3.1%;transform:translate(-50%,-70%);border-radius:6px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.pin.below{transform:translate(-50%,-30%)}
+.pin:is(:hover,:focus-visible,.selected){background:#ffac4229;box-shadow:0 0 0 2px #ffc989,0 0 16px #f86c2980}
+#locate{min-width:0;max-width:100%;flex:1}
+#island .flex{flex:1;max-width:500px;gap:6px}
+@media(max-width:650px){#island .flex{flex-basis:100%}#island .flex button{padding:9px 11px}.bar .btn{padding:8px}.logo i{display:none}.bar{gap:4px}.bar button,.bar .btn{font-size:13px}}
+#islandMap img{cursor:grab;user-select:none}#viewport:active{cursor:grabbing}

@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Monument Guide</title>
-<link rel="stylesheet" href="style.css?v=2">
-<header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>GUIDE</span></a><button id="info">Cards & RAD</button><button id="stars" aria-label="Favorites">☆ <span>Favorites</span></button></div></header>
+<link rel="stylesheet" href="style.css?v=4">
+<header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>GUIDE</span></a><a class="btn mapLink" href="#map">Map</a><button id="info">Cards & RAD</button><button id="stars" aria-label="Favorites">☆ <span>Favorites</span></button></div></header>
 <main class="wrap">
+<section id="island" hidden>
+<div class="row"><a class="btn" href="#">‹ All guides</a><div class="flex">
+<select id="locate" aria-label="Find a monument"><option value="">Find on map</option></select>
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
+<p>Tap a monument name or dot to open its guide. Scroll or swipe to move the map.</p>
+<div id="viewport"><div id="islandMap"><img src="img/island.png" alt="Island map with clickable monuments" width="1383" height="1097"></div></div>
+</section>
 <section id="home">
 <div class="hero"><small>RUST PC &nbsp; / &nbsp; VANILLA</small><h1>Monuments</h1><p>47 locations · Keycards, radiation and loot routes</p></div>
 <div class="tools"><input type="search" id="search" placeholder="Search monuments, gear, loot or steps …" aria-label="Search"><select id="sort" aria-label="Sort by"><option value="">By category</option><option value="az">A to Z</option><option value="level">Easiest first</option><option value="rad">By RAD protection</option></select></div>
@@ -13,5 +20,5 @@
 <footer>Unofficial Rust PC guide · 16. 12. 2026 · <button id="refs">Sources & notes</button></footer>
 </main>
 <dialog id="modal"><button class="close" aria-label="Close">×</button><div id="body"></div></dialog>
-<script src="data.js?v=2"></script><script src="app.js?v=2"></script></html>
+<script src="data.js?v=4"></script><script src="app.js?v=4"></script><script src="island.js?v=4"></script></html>
 
