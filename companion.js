@@ -14,6 +14,40 @@ for(const key of ['riflebody','smgbody','semibody']){
 for(const key of ['carburetor1','crankshaft1','piston1','sparkplug1','valve1']){
  starterAdvice[key]=['Recycle','Recycle early unless you are fixing a car now','Low Quality modular car engine part. Its main use is getting a compatible engine running. Recycle it for materials if you have no car project.']
 }
+const priorityMaterials=['scrap','metal.refined','metal.fragments']
+const workshopEquipment={
+ 'wall.frame.garagedoor':'Save for your first garage-door frame',
+ 'door.hinged.toptier':'Save for an important entrance',
+ 'floor.ladder.hatch':'Save for a vertical base connection',
+ 'electric.fuelgenerator.small':'Save for power before you can craft a full setup',
+ 'generator.biofuel':'Save for early power',
+ 'generator.wind.scrap':'Save for reliable generation once installed high enough',
+ 'electric.solarpanel.large':'Save for charging a battery',
+ 'waterpump':'Save for a steady water supply',
+ 'powered.water.purifier':'Save for a coastal freshwater setup',
+ 'water.purifier':'Save for turning salt water into drinking water',
+ 'electric.sprinkler':'Save for irrigating your first farm',
+ 'fluid.switch':'Save for moving water uphill',
+ 'water.barrel':'Save as a buffer between source and sprinklers',
+ 'planter.large':'Save for a starter farm',
+ 'small.oil.refinery':'Save for processing crude oil',
+ 'industrial.conveyor':'Save for automatic item transfers',
+ 'industrial.crafter':'Save for an automated workshop',
+ 'storageadaptor':'Save for connecting storage to industrial pipes',
+ 'mixingtable':'Save for making teas'
+}
+for(const [key,item] of Object.entries(items)){
+ const goal=workshopEquipment[key]
+ const infrastructure=goal||/^(electric\.battery\.rechargable\.|water\.catcher\.)/.test(key)||['furnace','furnace.large','electric.furnace','legacyfurnace'].includes(key)
+ if(infrastructure){
+  starterAdvice[key]=['Keep',goal||'Save the first usable unit for your base',item[4]]
+  continue
+ }
+ const yieldsMaterials=Array.isArray(itemCatalog.returns[key])&&itemCatalog.returns[key].some(row=>row.some(([material])=>priorityMaterials.includes(material)))
+ if(!starterAdvice[key]&&yieldsMaterials&&!['Resources','Food','Medical','Access'].includes(item[1])){
+  starterAdvice[key]=['Recycle','Recycle early if you have no immediate use',item[4]]
+ }
+}
 for(const [key,advice] of Object.entries(starterAdvice)){
  items[key].splice(2,3,...advice)
 }
@@ -70,7 +104,8 @@ function yields(key){
  const result=returnData(key)
  if(result===false)return 'Cannot be recycled'
  if(!result)return 'Recycler return unknown'
- const row=result[mode]
+ const priority=key=>priorityMaterials.includes(key)?priorityMaterials.indexOf(key):priorityMaterials.length
+ const row=[...result[mode]].sort(([a],[b])=>priority(a)-priority(b))
  if(!row.length)return 'No return from this recycler'
  return row.map(([item,amount])=>'<span>'+gear(item)+'<b>'+readable(amount*qty)+'</b> '+(itemCatalog.names[item]||item)+'</span>').join('')
 }
@@ -86,7 +121,7 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank weapon bodies, springs and gears. Recycle low-quality car parts and spare loot you cannot use right away. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank batteries, generators, wind turbines, water equipment, furnaces and Garage Doors. Save weapon bodies, springs and gears. Recycle spare loot for Scrap, High Quality Metal and Metal Fragments. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
