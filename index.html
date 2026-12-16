@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Vodnik po monumentih</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>VODNIK</span></a><button id="info">Kartice in RAD</button><button id="stars" aria-label="Priljubljeni">☆ <span>Priljubljeni</span></button></div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero"><small>RUST PC &nbsp; / &nbsp; VANILLA</small><h1>Monumenti</h1><p id="stat"></p><div class="track"><b id="progress"></b></div></div>
+<div class="tools"><input type="search" id="search" placeholder="Išči po imenu, opremi, plenu ali korakih …" aria-label="Iskanje"><select id="sort" aria-label="Razvrsti"><option value="">Po skupinah</option><option value="az">Po abecedi</option><option value="level">Od lažjih</option><option value="rad">Po zaščiti RAD</option></select></div>
+<nav id="filters"></nav>
+<div class="row"><strong id="count" aria-live="polite"></strong><button id="unfinished">Samo nedokončani</button></div>
+<div id="grid"></div></section>
+<article hidden id="detail"></article>
+<footer>Neuradni slovenski vodič za Rust PC · 16. 12. 2026 · <button id="refs">Viri in opombe</button></footer>
+</main>
+<dialog id="modal"><button class="close" aria-label="Zapri">×</button><div id="body"></div></dialog>
+<script src="data.js"></script><script src="app.js"></script></html>
