@@ -1,5 +1,12 @@
 const walk=$('#walk'),catalog=$('#catalog')
-const gear=k=>'<img loading="lazy" src="gear/'+k+'.webp" alt="">'
+Object.assign(items,itemCatalog.extra)
+const localGear=new Set(itemCatalog.local)
+function gear(key){
+ const category=itemCatalog.icons[key]
+ const src=localGear.has(key)?'gear/'+key+'.webp':category?'https://raw.githubusercontent.com/LehaSex/rust-game-icons/main/small/'+category+'/'+key+'.png':''
+ return src?'<img loading="lazy" src="'+src+'" alt="">':''
+}
+document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement && e.target.closest('#catalog, #modal'))e.target.hidden=true},true)
 const itemLink=k=>'<button class="gear" data-item="'+k+'">'+gear(k)+items[k][0]+'</button>'
 const guideLinks=ids=>ids?'<div class="flex links">'+ids.split(' ').map(id=>'<a href="#'+id+'">'+data.find(m=>m.id===id).title+' ↗</a>').join('')+'</div>':''
 const pad=n=>String(n).padStart(2,'0')
@@ -37,40 +44,47 @@ function stagePage(index,step){
 const allItems=Object.entries(items)
 const aliases={'metal.refined':'hqm high quality','metal.fragments':'frags metal frags','cupboard.tool':'tc upkeep','fuse':'electric fuse','electric.solarpanel.large':'solar panel','workbench1':'t1 wb1 tier 1','workbench2':'t2 wb2 tier 2','workbench3':'t3 wb3 tier 3','techparts':'tech trash','hazmatsuit':'hazzy radiation','lowgradefuel':'lgf low grade fuel','roadsigns':'road signs','hq.metal.ore':'hqm ore','metalpipe':'pipes','metalblade':'blades','metalspring':'springs','sewingkit':'kits','fuse.highgrade':'heavy fuse','iotable':'engineering table'}
 const modes=['Safe zone · Yellow','Monument · Unpowered','Monument · Powered','Power Plant · Red']
+let shown=48
 let mode=1,qty=1,choice='',category='',needle='',hasYield=false
-const outputs=['Scrap','Metal Fragments','High Quality Metal','Cloth','Rope']
+const returnData=key=>itemCatalog.returns[key]
+const recipeUses=key=>itemCatalog.uses[key]||projects[key]||[]
 const readable=n=>Number(n.toFixed(2)).toLocaleString('en-US')
-function yields(k){
- const row=items[k][5]
- return row.map((n,i)=>n?'<span>'+gear(['scrap','metal.fragments','metal.refined','cloth','rope'][i])+'<b>'+readable(n*[.8,1,1.2,1.5][mode]*qty)+'</b> '+outputs[i]+'</span>':'').join('')
+function yields(key){
+ const result=returnData(key)
+ if(result===false)return 'Cannot be recycled'
+ if(!result)return 'Recycler return unknown'
+ const row=result[mode]
+ if(!row.length)return 'No return from this recycler'
+ return row.map(([item,amount])=>'<span>'+gear(item)+'<b>'+readable(amount*qty)+'</b> '+(itemCatalog.names[item]||item)+'</span>').join('')
 }
 function recyclerControls(){
  return '<div class="calc"><label>Recycler<select class="machine">'+modes.map((t,i)=>'<option value="'+i+'" '+(i===mode?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Quantity<input class="amount" type="number" min="1" max="9999" step="1" value="'+qty+'"></label></div>'
 }
 function advice(t){return '<span class="decision '+t+'">'+(t==='Spare'?'Keep some':t==='Recycle'?'Recycle extras':t)+'</span>'}
 function showGear(k){
- const [name,g,t,stock,desc,out]=items[k]
- const crafts=(projects[k]||[]).map(([title,count])=>'<span>'+title+' <b>× '+count+'</b></span>').join('')
+ const [name,g,t,stock,desc]=items[k]
+ const crafts=recipeUses(k).map(([title,count])=>'<span>'+title+' <b>× '+count+'</b></span>').join('')
  const related=chapters.flatMap(([id,title,,,finish,steps])=>steps.flatMap(([label,,ks],i)=>ks.split(' ').includes(k)?['<a href="#progression/'+id+'/'+(i+1)+'">'+label+' ↗</a>']:[]))
- popup('<div class="itemHead">'+gear(k)+'<div><small>'+g+'</small><h2>'+name+'</h2>'+advice(t)+'</div></div><p>'+desc+'</p><div class="reserve"><b>PvE suggestion</b> · '+stock+'</div>'+(out.length?'<h3>Estimated return</h3>'+recyclerControls()+'<div class="yield" data-output="'+k+'">'+yields(k)+'</div><p class="credit">Full condition, average output. Fractional returns vary per run. <a href="https://rustkit.gg/charts/recycle" target="_blank" rel="noopener">Yield table ↗</a></p>':'<p class="credit">No verified yield in this calculator. This is not a zero-output estimate.</p>')+(crafts?'<h3>Used in PvE projects</h3><p class="credit">Amount of '+name+' per craft. Other ingredients are required. Check the in-game recipe for server changes.</p><div class="uses">'+crafts+'</div>':'')+(related.length?'<h3>In the walkthrough</h3>'+related.join(' · '):'')+'<p><a href="'+(k.startsWith('blueprint')&&k!=='blueprintbase'?'https://rustlite.com/wiki/components/blueprint-'+k.slice(9):'https://wiki.facepunch.com/rust/item/'+k)+'" target="_blank" rel="noopener">Item reference ↗</a></p>')
+ popup('<div class="itemHead">'+gear(k)+'<div><small>'+g+'</small><h2>'+name+'</h2>'+advice(t)+'</div></div><p>'+desc+'</p><div class="reserve"><b>PvE suggestion</b> · '+stock+'</div>'+'<h3>Recycler return</h3>'+(returnData(k)?recyclerControls():'')+'<div class="yield" data-output="'+k+'">'+yields(k)+'</div>'+(crafts?'<h3>Used in recipes</h3><p class="credit">Amount of '+name+' per craft. Other ingredients are required. Check the in-game recipe for server changes.</p><div class="uses">'+crafts+'</div>':'')+(related.length?'<h3>In the walkthrough</h3>'+related.join(' · '):'')+'<p><a href="'+(k.startsWith('blueprint')&&k!=='blueprintbase'?'https://rustlite.com/wiki/components/blueprint-'+k.slice(9):'https://wiki.facepunch.com/rust/item/'+k)+'" target="_blank" rel="noopener">Item reference ↗</a></p>')
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>PvE field notes</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Search by item, nickname or project. Select a card for uses and related steps. Stock suggestions are for a starter base.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Yield calculator only</button></div><p class="credit">Expected output for the selected quantity of each full-condition item. Fractional amounts are averages. Missing figures are unverified. <a href="https://rustkit.gg/charts/recycle" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div>'
+ catalog.innerHTML='<div class="row"><div><small>PvE field notes</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle extras</dt><dd>Usually a good Recycler candidate once you have any spares you need.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
- $('#lookup').oninput=e=>{needle=e.target.value;renderItems()}
- $('#category').onchange=e=>{category=e.target.value;renderItems()}
- $('#onlyYield').onclick=()=>{hasYield=!hasYield;renderItems()}
+ $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
+ $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
+ $('#onlyYield').onclick=()=>{hasYield=!hasYield;shown=48;renderItems()}
  renderItems()
 }
 function renderItems(){
  const words=needle.trim().split(/\s+/).map(norm),term=norm(needle)
  const score=([k,a])=>norm(a[0])===term?3:norm(a[0]).includes(term)?2:norm(aliases[k]||'').includes(term)?1:0
- const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&(!hasYield||a[5].length)&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],projects[k],...outputs.filter((_,i)=>a[5][i])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a))
+ const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&(!hasYield||Array.isArray(returnData(k)))&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],recipeUses(k),...(returnData(k)?.[mode]||[]).map(([id])=>itemCatalog.names[id])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a))
+ $('#moreItems').hidden=list.length<=shown
  $('#matches').textContent=list.length+' of '+allItems.length+' items'
  $('#onlyYield').classList.toggle('on',hasYield)
  $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process','Use'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle extras'}[t]||t||'All decisions')+'</button>').join('')
- $('.itemGrid').innerHTML=list.map(([k,[name,g,t,stock,desc,out]])=>'<button class="itemBox" data-item="'+k+'"><span class="itemHead">'+gear(k)+'<span><strong>'+name+'</strong>'+advice(t)+'</span></span><span class="stock">'+stock+'</span><span>'+desc+'</span>'+(out.length?'<span class="yield" data-output="'+k+'">'+yields(k)+'</span>':'')+'</button>').join('')||'<div class="empty">No items match these filters. <button id="resetItems">Clear filters</button> <a href="https://rusthelp.com/items" target="_blank" rel="noopener">Full item directory ↗</a></div>'
+ $('.itemGrid').innerHTML=list.slice(0,shown).map(([k,[name,g,t,stock,desc]])=>'<button class="itemBox" data-item="'+k+'"><span class="itemHead">'+gear(k)+'<span><strong>'+name+'</strong>'+advice(t)+'</span></span><span class="stock">'+stock+'</span><span>'+desc+'</span>'+'<span class="yield" data-output="'+k+'">'+yields(k)+'</span>'+'</button>').join('')||'<div class="empty">No items match these filters. <button id="resetItems">Clear filters</button> <a href="https://rusthelp.com/items" target="_blank" rel="noopener">Full item directory ↗</a></div>'
 }
 document.addEventListener('input',e=>{
  const input=e.target
@@ -88,8 +102,9 @@ document.addEventListener('click',e=>{
  if(!b)return
  if(b.dataset.item)showGear(b.dataset.item)
  if(b.dataset.scene){let id=b.dataset.scene;popup('<img alt="Enlarged reference" src="'+(newsSources[id]?'gear/':'img/')+id+'.webp">',true)}
- if(b.hasAttribute('data-decision')){choice=b.dataset.decision;renderItems()}
- if(b.id==='resetItems'){needle=choice=category='';hasYield=false;itemPage()}
+ if(b.id==='moreItems'){shown+=48;renderItems()}
+ if(b.hasAttribute('data-decision')){shown=48;choice=b.dataset.decision;renderItems()}
+ if(b.id==='resetItems'){needle=choice=category='';hasYield=false;shown=48;itemPage()}
 })
 function extraRoute(){
  const [tab,id,step]=location.hash.slice(1).split('/')
