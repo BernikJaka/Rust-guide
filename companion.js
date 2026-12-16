@@ -104,9 +104,9 @@ const itemLink=k=>'<button class="gear" data-item="'+k+'">'+gear(k)+items[k][0]+
 const guideLinks=ids=>ids?'<div class="flex links">'+ids.split(' ').map(id=>'<a href="#'+id+'">'+data.find(m=>m.id===id).title+' ↗</a>').join('')+'</div>':''
 const pad=n=>String(n).padStart(2,'0')
 const diagrams={
- shelter:['Base layout','Floor plan',['TC + storage','Workbench','Inner door','Airlock','Outer door']],
- tc:['Upkeep','Check in this order',['Authorize','Add materials','Check time','Lock']],
- airlock:['Entrance','Close one door before opening the next',['Outside','Outer door','Triangle','Inner door','Home']],
+ shelter:['Base layout','Floor plan',['TC + storage','Workbench','Wooden door']],
+ tc:['Upkeep','Check in this order',['Authorize','Add materials','Check time']],
+ storage:['Starter setup','Inside your base',['Wooden Door','Storage box','Sleeping Bag']],
  smelt:['Furnace','Wood + Metal Ore',['Fuel & ore','Furnace','Frags + Charcoal']],
  metal:['First metal','Save 100 Metal Fragments',['Smelt ore','Set aside fragments','Craft Workbench Level 1']],
  solar:['Charging','Daylight',['Solar Panel','Power In','Battery']],
@@ -116,7 +116,7 @@ const diagrams={
 function scene(id,name){
  if(diagrams[id]){
   const [label,caption,nodes]=diagrams[id]
-  if(id==='shelter')return '<figure class="plan"><small>Example • 2 × 1 starter</small><svg viewBox="0 0 360 160" role="img" aria-label="Two square rooms and a triangular airlock"><path d="M22 22H238V130H22Z M130 22V130 M238 22L331 76L238 130" stroke="#9cb3af" stroke-width="3" fill="#263e42"/><path d="M238 57V96 M269 112L303 92" stroke="#ff865b" stroke-width="6"/><g fill="white" text-anchor="middle" font-size="13"><text x="75" y="71">Tool Cupboard</text><text x="75" y="90">+ storage</text><text x="184" y="80">Workshop</text><text x="273" y="80">Airlock</text><text x="280" y="145" fill="#ff956e">Doors</text></g></svg></figure>'
+  if(id==='shelter')return '<figure class="plan"><small>Example • 2 × 1 starter</small><svg viewBox="0 0 360 160" role="img" aria-label="Two square rooms with a single entrance"><path d="M22 22H238V130H22Z M130 22V130" stroke="#9cb3af" stroke-width="3" fill="#263e42"/><path d="M238 57V96" stroke="#ff865b" stroke-width="6"/><g fill="white" text-anchor="middle" font-size="13"><text x="75" y="71">Tool Cupboard</text><text x="75" y="90">+ storage</text><text x="184" y="80">Workshop</text><text x="280" y="80" fill="#ff956e">Door</text></g></svg></figure>'
   return '<figure class="plan"><small>'+label+' • '+caption+'</small><div>'+nodes.map(t=>'<span>'+t+'</span>').join('<b>→</b>')+'</div></figure>'
  }
  let news=newsSources[id],pic=data.flatMap(m=>[m.pic,...m.steps.flatMap(t=>t[1])]).find(p=>p[0]===id)
@@ -134,11 +134,11 @@ function stagePage(index,step){
  if(step>=1&&step<=4)$('#stop'+step).scrollIntoView()
  else window.scrollTo(0,0)
 }
-const allItems=Object.entries(items)
+const allItems=Object.entries(items).filter(([key,item])=>Array.isArray(itemCatalog.returns[key])&&item[2]!=='Process')
 const aliases={'metal.refined':'hqm high quality','metal.fragments':'frags metal frags','cupboard.tool':'tc upkeep','fuse':'electric fuse','electric.solarpanel.large':'solar panel','workbench1':'t1 wb1 tier 1','workbench2':'t2 wb2 tier 2','workbench3':'t3 wb3 tier 3','techparts':'tech trash','hazmatsuit':'hazzy radiation','lowgradefuel':'lgf low grade fuel','roadsigns':'road signs','hq.metal.ore':'hqm ore','metalpipe':'pipes','metalblade':'blades','metalspring':'springs','sewingkit':'kits','fuse.highgrade':'heavy fuse','iotable':'engineering table'}
 const modes=['Safe zone · Yellow','Monument · Unpowered','Monument · Powered','Power Plant · Red']
 let shown=48
-let mode=1,qty=1,choice='',category='',needle='',hasYield=true
+let mode=1,qty=1,choice='',category='',needle=''
 const returnData=key=>itemCatalog.returns[key]
 const recipeUses=key=>itemCatalog.uses[key]||projects[key]||[]
 const readable=n=>Number(n.toFixed(2)).toLocaleString('en-US')
@@ -163,22 +163,19 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><section class="roadsideQuick" aria-labelledby="roadside-title"><h2 id="roadside-title">Roadside loot · Quick sort</h2><div class="roadsideColumns"><div><h3 class="green">Keep</h3><ul><li><b>Gears, weapon bodies, metal springs</b> — save for doors and weapons.</li><li><b>Electric Fuse</b> — keep 1–2 for your next keycard runs.</li><li><b>Tarp, sewing kits, tech trash</b> — keep a small stash for farming, gear and power.</li><li><b>Usable gear</b> — tools, weapons, ammo, armor and backpacks.</li></ul></div><div><h3 class="red">Recycle</h3><ul><li><b>Low-quality car parts</b> — unless you are fixing a car now.</li><li><b>Empty propane tanks</b> — unless you are saving one for a Water Purifier.</li><li><b>Spare sheet metal, metal blades and rope</b> — set aside what your next recipe needs.</li><li><b>Extra road signs</b> — save 4 first if you want Jacket, Kilt and Gloves.</li></ul></div></div></section><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><section class="roadsideQuick" aria-labelledby="roadside-title"><h2 id="roadside-title">Roadside loot · Quick sort</h2><div class="roadsideColumns"><div><h3 class="green">Keep</h3><ul><li><b>Gears, weapon bodies, metal springs</b> — save for doors and weapons.</li><li><b>Electric Fuse</b> — keep 1–2 for your next keycard runs.</li><li><b>Tarp, sewing kits, tech trash</b> — keep a small stash for farming, gear and power.</li><li><b>Usable gear</b> — tools, weapons, ammo, armor and backpacks.</li></ul></div><div><h3 class="red">Recycle</h3><ul><li><b>Low-quality car parts</b> — unless you are fixing a car now.</li><li><b>Empty propane tanks</b> — unless you are saving one for a Water Purifier.</li><li><b>Spare sheet metal, metal blades and rope</b> — set aside what your next recipe needs.</li><li><b>Extra road signs</b> — save 4 first if you want Jacket, Kilt and Gloves.</li></ul></div></div></section><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
- $('#onlyYield').onclick=()=>{hasYield=!hasYield;shown=48;renderItems()}
  renderItems()
 }
 function renderItems(){
  const words=needle.trim().split(/\s+/).map(norm),term=norm(needle)
  const score=([k,a])=>norm(a[0])===term?3:norm(a[0]).includes(term)?2:norm(aliases[k]||'').includes(term)?1:0
- const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&(!hasYield||Array.isArray(returnData(k)))&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],recipeUses(k),...(returnData(k)?.[mode]||[]).map(([id])=>itemCatalog.names[id])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a)||(roadsideRank.get(a[0])??Infinity)-(roadsideRank.get(b[0])??Infinity))
+ const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],recipeUses(k),...(returnData(k)?.[mode]||[]).map(([id])=>itemCatalog.names[id])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a)||(roadsideRank.get(a[0])??Infinity)-(roadsideRank.get(b[0])??Infinity))
  $('#moreItems').hidden=list.length<=shown
  $('#matches').textContent=list.length+' of '+allItems.length+' items'
- $('#onlyYield').classList.toggle('on',hasYield)
- $('#onlyYield').setAttribute('aria-pressed',String(hasYield))
- $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle first'}[t]||t||'All decisions')+'</button>').join('')
+ $('#decisions').innerHTML=['','Keep','Spare','Recycle'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle first'}[t]||t||'All decisions')+'</button>').join('')
  $('.itemGrid').innerHTML=list.slice(0,shown).map(([k,[name,g,t,stock,desc]])=>'<button class="itemBox" data-item="'+k+'"><span class="itemHead">'+gear(k)+'<span><strong>'+name+'</strong>'+advice(t)+'</span></span><span class="stock">'+stock+'</span><span>'+desc+'</span>'+'<span class="yield" data-output="'+k+'">'+yields(k)+'</span>'+'</button>').join('')||'<div class="empty">No items match these filters. <button id="resetItems">Clear filters</button> <a href="https://rusthelp.com/items" target="_blank" rel="noopener">Full item directory ↗</a></div>'
 }
 document.addEventListener('input',e=>{
@@ -199,7 +196,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.scene){let id=b.dataset.scene;popup('<img alt="Enlarged reference" src="'+(newsSources[id]?'gear/':'img/')+id+'.webp">',true)}
  if(b.id==='moreItems'){shown+=48;renderItems()}
  if(b.hasAttribute('data-decision')){shown=48;choice=b.dataset.decision;renderItems()}
- if(b.id==='resetItems'){needle=choice=category='';hasYield=true;shown=48;itemPage()}
+ if(b.id==='resetItems'){needle=choice=category='';shown=48;itemPage()}
 })
 function extraRoute(){
  const [tab,id,step]=location.hash.slice(1).split('/')
