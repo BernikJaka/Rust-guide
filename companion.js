@@ -16,6 +16,16 @@ for(const key of ['carburetor1','crankshaft1','piston1','sparkplug1','valve1']){
 }
 const priorityMaterials=['scrap','metal.refined','metal.fragments']
 const workshopEquipment={
+ workbench1:'Keep for Tier 1 crafting and your next bench upgrade',
+ workbench2:'Keep for Tier 2 crafting and your next bench upgrade',
+ workbench3:'Keep for Tier 3 crafting',
+ iotable:'Keep for electrical, water and industrial unlocks',
+ 'research.table':'Keep for researching items at home',
+ 'box.repair.bench':'Keep for repairing tools and gear at home',
+ 'box.wooden':'Keep for starter storage',
+ 'box.wooden.large':'Keep for bulk storage',
+ 'cupboard.tool':'Keep for base authorization and upkeep',
+ locker:'Keep for storing ready-to-use gear sets',
  'wall.frame.garagedoor':'Save for your first garage-door frame',
  'door.hinged.toptier':'Save for an important entrance',
  'floor.ladder.hatch':'Save for a vertical base connection',
@@ -50,6 +60,9 @@ for(const [key,item] of Object.entries(items)){
 }
 for(const [key,advice] of Object.entries(starterAdvice)){
  items[key].splice(2,3,...advice)
+}
+for(const item of Object.values(items)){
+ if(item[2]==='Use')item[2]='Keep'
 }
 const localGear=new Set(itemCatalog.local)
 function gear(key){
@@ -121,7 +134,7 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank batteries, generators, wind turbines, water equipment, furnaces and Garage Doors. Save weapon bodies, springs and gears. Recycle spare loot for Scrap, High Quality Metal and Metal Fragments. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank workbenches, storage boxes, batteries, generators, wind turbines, water equipment, furnaces and Garage Doors. Save weapon bodies, springs and gears. Recycle spare loot for Scrap, High Quality Metal and Metal Fragments. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
@@ -135,7 +148,7 @@ function renderItems(){
  $('#moreItems').hidden=list.length<=shown
  $('#matches').textContent=list.length+' of '+allItems.length+' items'
  $('#onlyYield').classList.toggle('on',hasYield)
- $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process','Use'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle first'}[t]||t||'All decisions')+'</button>').join('')
+ $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle first'}[t]||t||'All decisions')+'</button>').join('')
  $('.itemGrid').innerHTML=list.slice(0,shown).map(([k,[name,g,t,stock,desc]])=>'<button class="itemBox" data-item="'+k+'"><span class="itemHead">'+gear(k)+'<span><strong>'+name+'</strong>'+advice(t)+'</span></span><span class="stock">'+stock+'</span><span>'+desc+'</span>'+'<span class="yield" data-output="'+k+'">'+yields(k)+'</span>'+'</button>').join('')||'<div class="empty">No items match these filters. <button id="resetItems">Clear filters</button> <a href="https://rusthelp.com/items" target="_blank" rel="noopener">Full item directory ↗</a></div>'
 }
 document.addEventListener('input',e=>{
