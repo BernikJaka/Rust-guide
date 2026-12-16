@@ -70,3 +70,10 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 .recyclerLegend dt{color:var(--green);font-weight:bold}
 .recyclerLegend dd{margin:0;color:var(--muted)}
 #moreItems{display:block;margin:20px auto}
+.roadsideQuick{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#1a2225}
+.roadsideQuick h2{margin:0 0 10px}
+.roadsideColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.roadsideColumns h3{margin:0;font-size:16px}
+.roadsideColumns ul{padding-left:19px;margin:6px 0 0;font-size:14px}
+.roadsideColumns li+li{margin-top:5px}
+@media(max-width:600px){.roadsideColumns{grid-template-columns:1fr;gap:12px}}
