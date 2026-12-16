@@ -13,8 +13,8 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 @media(max-width:600px){.route{padding:5px;gap:9px}.route a{font-size:11.5px;padding:7px 2px}.route a+a:before{left:-7px;font-size:16px}.route svg{width:28px;height:28px}.hero p{font-size:14px}.step{padding:12px}}
 .mapLink{background:#ff7950;color:#141818;border:0;white-space:nowrap}
 #island .row{margin:15px 0 8px}#island p{color:var(--muted);font-size:14px}
-#viewport{overflow:auto;max-height:72vh;max-height:72dvh;border:1px solid var(--line);border-radius:10px;background:#102633;overscroll-behavior:contain}
-#islandMap{position:relative;aspect-ratio:1383/1097}
+#viewport{overflow:clip;aspect-ratio:1383/1097;touch-action:pan-y;position:relative;border-radius:10px;background:#102633;overscroll-behavior:contain}
+#islandMap{position:absolute;inset:0;transform-origin:0 0;user-select:none}
 #islandMap img{width:100%;height:100%;display:block}
 .pin{position:absolute;height:3.1%;transform:translate(-50%,-70%);border-radius:6px;cursor:pointer;transition:background .15s,box-shadow .15s}
 .pin.below{transform:translate(-50%,-30%)}
@@ -23,3 +23,13 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 #island .flex{flex:1;max-width:500px;gap:6px}
 @media(max-width:650px){#island .flex{flex-basis:100%}#island .flex button{padding:9px 11px}.bar .btn{padding:8px}.logo i{display:none}.bar{gap:4px}.bar button,.bar .btn{font-size:13px}}
 #islandMap img{cursor:grab;user-select:none}#viewport:active{cursor:grabbing}
+
+#island{width:min(100%,max(520px,calc((100svh - 180px)*1.26)));margin:auto}
+#island p{margin:8px 0;font-size:13px;text-align:center}
+#viewport.zoomed{touch-action:none}
+#viewport.zoomed img{cursor:grab}
+#islandMap img{display:block;-webkit-user-drag:none;cursor:default}
+#viewport.moving *{cursor:grabbing}
+#guides{scroll-margin:10px}
+#island .flex{min-width:0;flex-wrap:nowrap}
+@media(max-width:650px){#island .mapLink{order:2}#island .row{margin-top:8px}#island .flex button{padding:7px 10px}#island p{font-size:12px}}

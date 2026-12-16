@@ -24,49 +24,87 @@ markers.forEach(([x,y,w,id,below],i)=>{
  canvas.append(a)
 })
 markers.map(([x,y,w,id],i)=>[label(id)+(markers.filter(t=>t[3]===id).length>1?' · '+(y<510?'North':y>900?'South':'Central')+(x<500?'west':x>900?'east':''):''),i]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,i])=>finder.add(new Option(name,i)))
-let center=[.5,.5],mapReady=false,viaMap=false
-function resizeMap(w,point){
- const x=point?.[0]??(frame.scrollLeft+frame.clientWidth/2)/canvas.offsetWidth
- const y=point?.[1]??(frame.scrollTop+frame.clientHeight/2)/canvas.offsetHeight
- canvas.style.width=Math.max(frame.clientWidth,Math.min(3200,w))+'px'
- frame.scrollLeft=x*canvas.offsetWidth-frame.clientWidth/2
- frame.scrollTop=y*canvas.offsetHeight-frame.clientHeight/2
+let zoom=1,dx=0,dy=0,viaMap=false
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+function paint(){
+ dx=clamp(dx,frame.clientWidth*(1-zoom),0)
+ dy=clamp(dy,frame.clientHeight*(1-zoom),0)
+ canvas.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')'
+ frame.classList.toggle('zoomed',zoom>1)
+ $('#minus').disabled=zoom===1
+ $('#plus').disabled=zoom===7
+}
+function scaleTo(z,x=frame.clientWidth/2,y=frame.clientHeight/2,px=x,py=y){
+ const next=clamp(z,1,7)
+ dx=x-(px-dx)*next/zoom
+ dy=y-(py-dy)*next/zoom
+ zoom=next
+ paint()
 }
 finder.onchange=()=>{
- if(!finder.value)return
+ canvas.querySelector('.selected')?.classList.remove('selected')
+ if(!finder.value){scaleTo(1);return}
  const i=+finder.value,[x,y]=markers[i]
- resizeMap(Math.max(1440,canvas.offsetWidth),[x/1383,y/1097])
- canvas.querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'))
+ zoom=clamp(1540/frame.clientWidth,1.5,7)
+ dx=frame.clientWidth*(.5-zoom*x/1383)
+ dy=frame.clientHeight*(.5-zoom*y/1097)
  canvas.querySelectorAll('a')[i].classList.add('selected')
+ paint()
 }
-$('#plus').onclick=()=>resizeMap(canvas.offsetWidth*1.35)
-$('#minus').onclick=()=>resizeMap(canvas.offsetWidth/1.35)
-$('#fit').onclick=()=>resizeMap(frame.clientWidth,center)
+$('#plus').onclick=()=>scaleTo(zoom*1.4)
+$('#minus').onclick=()=>scaleTo(zoom/1.4)
+$('#fit').onclick=()=>{finder.value='';finder.onchange()}
+frame.addEventListener('wheel',e=>{
+ if(!e.deltaY||(!e.ctrlKey&&zoom===1&&e.deltaY>0))return
+ e.preventDefault()
+ const r=frame.getBoundingClientRect()
+ scaleTo(zoom*Math.exp(clamp(-e.deltaY*(e.deltaMode?0.065:0.0025),-.55,.55)),e.clientX-r.left,e.clientY-r.top)
+},{passive:false})
+let drag=null,moved=false
+frame.addEventListener('mousedown',e=>{
+ if(e.button!==0)return
+ moved=false
+ if(zoom===1)return
+ e.preventDefault()
+ drag=[e.clientX,e.clientY,dx,dy]
+})
+window.addEventListener('mousemove',e=>{
+ if(!drag)return
+ const x=e.clientX-drag[0],y=e.clientY-drag[1]
+ if(!moved&&Math.hypot(x,y)<4)return
+ moved=true
+ frame.classList.add('moving')
+ dx=drag[2]+x;dy=drag[3]+y;paint()
+})
+window.addEventListener('mouseup',()=>{drag=null;frame.classList.remove('moving')})
+window.addEventListener('blur',()=>{drag=null})
+let last=null
+function fingers(e){
+ const [a,b=a]=e.touches,r=frame.getBoundingClientRect()
+ return a?{x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}:null
+}
+frame.addEventListener('touchstart',e=>{
+ moved=e.touches.length>1
+ last=fingers(e)
+ if(moved&&e.cancelable)e.preventDefault()
+},{passive:false})
+frame.addEventListener('touchmove',e=>{
+ if(!last||(!last.d&&zoom===1))return
+ if(e.cancelable)e.preventDefault()
+ const f=fingers(e)
+ moved=true
+ scaleTo(last.d?zoom*f.d/last.d:zoom,f.x,f.y,last.x,last.y)
+ last=f
+},{passive:false})
+for(const type of ['touchend','touchcancel'])frame.addEventListener(type,e=>{last=fingers(e)})
+frame.addEventListener('click',e=>{
+ if(moved&&e.detail){e.preventDefault();e.stopPropagation();return}
+ viaMap=!!e.target.closest('.pin')
+},true)
 function mapRoute(){
- const active=location.hash==='#map'
- panel.hidden=!active
- if(active){
-  viaMap=true
-  home.hidden=true
-  document.title='Island map • Rust Guide'
-  if(!mapReady){resizeMap(Math.max(frame.clientWidth,1150),center);mapReady=true}
-  window.scrollTo(0,0)
- }else if(!current())viaMap=false
- if(current()&&viaMap)view.querySelectorAll('a[href="#"]').forEach(a=>{a.href='#map';a.textContent='‹ Back to map'})
+ if(!current()){viaMap=false;paint();return}
+ if(viaMap)view.querySelectorAll('a[href="#"]').forEach(a=>{a.href='#map';a.textContent='‹ Back to map'})
 }
 window.addEventListener('hashchange',mapRoute)
-window.addEventListener('resize',()=>{if(!panel.hidden&&canvas.offsetWidth<frame.clientWidth)resizeMap(frame.clientWidth,center)})
+new ResizeObserver(()=>{if(frame.clientWidth)paint()}).observe(frame)
 mapRoute()
-let drag
-frame.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a'))return
- e.preventDefault()
- drag=[e.clientX+frame.scrollLeft,e.clientY+frame.scrollTop]
- frame.setPointerCapture(e.pointerId)
-})
-frame.addEventListener('pointermove',e=>{
- if(!drag)return
- frame.scrollLeft=drag[0]-e.clientX
- frame.scrollTop=drag[1]-e.clientY
-})
-frame.addEventListener('lostpointercapture',()=>drag=null)
