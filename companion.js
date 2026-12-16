@@ -108,7 +108,7 @@ const diagrams={
  tc:['Upkeep','Check in this order',['Authorize','Add materials','Check time','Lock']],
  airlock:['Entrance','Close one door before opening the next',['Outside','Outer door','Triangle','Inner door','Home']],
  smelt:['Furnace','Wood + Metal Ore',['Fuel & ore','Furnace','Frags + Charcoal']],
- metal:['Door upgrade','Keep the second entrance closed',['Unlock','Remove lock','Pick up door','Refit & lock']],
+ metal:['First metal','Save 100 Metal Fragments',['Smelt ore','Set aside fragments','Craft Workbench Level 1']],
  solar:['Charging','Daylight',['Solar Panel','Power In','Battery']],
  light:['Wiring','From source to light',['Solar Panel','Battery','Switch','Ceiling Light']],
  branch:['Power budget','Choose how to split the load',['Battery','Electrical Branch','Lights + spare line']]
