@@ -51,7 +51,14 @@ const workshopEquipment={
  'storageadaptor':'Save for connecting storage to industrial pipes',
  'mixingtable':'Save for making teas'
 }
+const roadsideLoot=['fuse','gears','metalspring','riflebody','smgbody','semibody','metalpipe','carburetor1','crankshaft1','piston1','sparkplug1','valve1','propanetank','roadsigns','sheetmetal','metalblade','techparts','rope','tarp','sewingkit','cctv.camera','targeting.computer']
+const roadsideRank=new Map(roadsideLoot.map((key,index)=>[key,index]))
+const usableGear=new Set(['Tools','Travel & tools','Weapons','Attire','Ammo'])
 for(const [key,item] of Object.entries(items)){
+ if(key==='waterjug'||usableGear.has(item[1])||usableGear.has(itemCatalog.icons[key]?.replace(/^./,c=>c.toUpperCase()))){
+  starterAdvice[key]=['Keep','Keep a usable one for your kit',item[4]]
+  continue
+ }
  const goal=workshopEquipment[key]
  const infrastructure=goal||/^(electric\.battery\.rechargable\.|water\.catcher\.)/.test(key)||['furnace','furnace.large','electric.furnace','legacyfurnace'].includes(key)
  if(infrastructure){
@@ -139,7 +146,7 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank workbenches, storage boxes, batteries, generators, wind turbines, water equipment, furnaces and Garage Doors. Save weapon bodies, springs and gears. Recycle spare loot for Scrap, High Quality Metal and Metal Fragments. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Looting roadside barrels and crates? Keep usable weapons, clothing and tools. Save weapon bodies, springs and gears, plus a fuse for your next keycard run. Start the Recycler with low-quality car parts and spare components. Common roadside loot appears first below.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
@@ -149,7 +156,7 @@ function itemPage(){
 function renderItems(){
  const words=needle.trim().split(/\s+/).map(norm),term=norm(needle)
  const score=([k,a])=>norm(a[0])===term?3:norm(a[0]).includes(term)?2:norm(aliases[k]||'').includes(term)?1:0
- const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&(!hasYield||Array.isArray(returnData(k)))&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],recipeUses(k),...(returnData(k)?.[mode]||[]).map(([id])=>itemCatalog.names[id])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a))
+ const list=allItems.filter(([k,a])=>(!category||category===a[1])&&(!choice||choice===a[2])&&(!hasYield||Array.isArray(returnData(k)))&&words.every(w=>norm([k,...a.slice(0,5),aliases[k],recipeUses(k),...(returnData(k)?.[mode]||[]).map(([id])=>itemCatalog.names[id])].join(' ')).includes(w))).sort((a,b)=>score(b)-score(a)||(roadsideRank.get(a[0])??Infinity)-(roadsideRank.get(b[0])??Infinity))
  $('#moreItems').hidden=list.length<=shown
  $('#matches').textContent=list.length+' of '+allItems.length+' items'
  $('#onlyYield').classList.toggle('on',hasYield)
