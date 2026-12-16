@@ -1,61 +1,66 @@
 const $=s=>document.querySelector(s),home=$('#home'),view=$('#detail'),modal=$('#modal'),q=$('#search'),sort=$('#sort')
-let state={stars:[],checks:{}},group='',fav=false,incomplete=false,pos=0
-try{state=JSON.parse(localStorage.getItem('rust-guide-v1'))||state}catch{}
-function save(){try{localStorage.setItem('rust-guide-v1',JSON.stringify(state))}catch{}}
-const checks=m=>state.checks[m.id]||[],num=m=>checks(m).length,star=m=>state.stars.includes(m.id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
-const color=m=>({'Zelene uganke':'green','Modre uganke':'blue','Rdeče uganke':'red'}[m.group]||'')
-const tags=m=>'<span class="pill">Težavnost '+m.level+'/5</span><span class="pill '+(m.rad[0]=='50 %'?'red':'yellow')+'">RAD '+m.rad[0]+'</span><span class="pill '+(num(m)==4?'done':'')+'">'+(num(m)==4?'✓ ':'')+num(m)+'/4</span>'
-const alias={green:'zelen',blue:'modr',red:'rdec',card:'kartic',fuse:'varoval',diesel:'dizel',radiation:'rad',scrap:'scrap',books:'knjig',pages:'stran',sevanje:'rad',pumpjack:'pumpjack',gas:'gas'}
-const rows=data.map(m=>norm([m.id,m.title,m.group,m.req,m.gain,m.danger,m.tip,m.steps.map(s=>s[0]),'rad'+m.rad[0],m.rad[1],color(m),m.req.match(/zelena|modra|rdeča/i)?'kartica':''].join(' ')))
+let stars=[],group='',fav=false,pos=0
+try{stars=JSON.parse(localStorage.getItem('rust-guide-v1'))?.stars||[]}catch{}
+function save(){try{localStorage.setItem('rust-guide-v1',JSON.stringify({stars}))}catch{}}
+const star=m=>stars.includes(m.id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')
+const color=m=>({'Green puzzles':'green','Blue puzzles':'blue','Red puzzles':'red'}[m.group]||'')
+const tags=m=>'<span class="pill">Difficulty '+m.level+'/5</span><span class="pill '+(m.rad[0]=='50%'?'red':'yellow')+'">RAD '+m.rad[0]+'</span>'
+const alias={card:'keycard',gas:'oxums',hazzy:'hazmat',waterplant:'watertreatment',dome:'thedome',labo:'underwater',hqm:'highqualitymetal'}
+const rows=data.map(m=>norm([m.id,m.title,m.group,m.req,m.gain,m.danger,m.tip,m.route,m.steps.map(s=>s[0]),'rad'+m.rad[0],m.rad[1]].join(' ')))
 function draw(){
  const words=q.value.trim().split(/\s+/).map(norm)
- let list=data.filter((m,i)=>(!group||m.group==group)&&(!fav||star(m))&&(!incomplete||num(m)<4)&&words.every(w=>rows[i].includes(w)||(Object.hasOwn(alias,w)&&rows[i].includes(alias[w]))))
+ let list=data.filter((m,i)=>(!group||m.group==group)&&(!fav||star(m))&&words.every(w=>rows[i].includes(w)||(Object.hasOwn(alias,w)&&rows[i].includes(alias[w]))))
  if(!sort.value&&q.value.trim())list.sort((a,b)=>Number(norm(b.title).includes(norm(q.value)))-Number(norm(a.title).includes(norm(q.value))))
  if(sort.value=='az')list.sort((a,b)=>a.title.localeCompare(b.title))
  if(sort.value=='level')list.sort((a,b)=>a.level-b.level)
  if(sort.value=='rad')list.sort((a,b)=>(parseInt(a.rad[0])||0)-(parseInt(b.rad[0])||0))
- const total=data.filter(m=>num(m)==4).length
- $('#stat').textContent=total+' / '+data.length+' opravljenih vodičev'
- $('#progress').style.width=100*total/data.length+'%'
- $('#count').textContent='Prikazano '+list.length+' / '+data.length
- $('#stars').classList.toggle('on',fav);$('#unfinished').classList.toggle('on',incomplete)
- $('#filters').innerHTML=['',...new Set(data.map(m=>m.group))].map(g=>'<button data-g="'+g+'" class="'+(group==g?'on':'')+'">'+(g||'Vse')+'</button>').join('')
- $('#grid').innerHTML=list.map(m=>'<div class="tile"><a href="#'+m.id+'"><img loading="lazy" alt="" src="img/'+m.pic[0]+'.webp"><small class="'+color(m)+'">'+m.group+'</small><strong class="name">'+m.title+'</strong><div class="flex">'+tags(m)+'</div><div class="track"><b style="width:'+25*num(m)+'%"></b></div></a><button class="star" aria-label="Priljubljeni '+m.title+'" aria-pressed="'+star(m)+'" data-star="'+m.id+'">'+(star(m)?'★':'☆')+'</button></div>').join('')||'<div class="empty">Nič zadetkov. <button id="clear">Počisti filtre</button></div>'
+ $('#count').textContent=list.length+' of '+data.length+' guides'
+ $('#stars').classList.toggle('on',fav)
+ $('#filters').innerHTML=['',...new Set(data.map(m=>m.group))].map(g=>'<button data-g="'+g+'" class="'+(group==g?'on':'')+'">'+(g||'All')+'</button>').join('')
+ $('#grid').innerHTML=list.map(m=>'<div class="tile"><a href="#'+m.id+'"><img loading="lazy" alt="" src="img/'+m.pic[0]+'.webp"><small class="'+color(m)+'">'+m.group+'</small><strong class="name">'+m.title+'</strong><div class="flex">'+tags(m)+'</div></a><button class="star" aria-label="Favorite '+m.title+'" aria-pressed="'+star(m)+'" data-star="'+m.id+'">'+(star(m)?'★':'☆')+'</button></div>').join('')||'<div class="empty">No results. <button id="clear">Clear filters</button></div>'
 }
 function picture([id,author,url,caption],name){
  return '<figure><button class="photo" data-zoom="'+id+'"><img class="'+(caption?'':'cover')+'" alt="'+(caption||name)+'" src="img/'+id+'.webp"></button><figcaption>'+(caption?caption+' · ':'')+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+author+' ↗</a>':author)+'</figcaption></figure>'
 }
+const icons=[
+ [/boat|dock|pier|sea|shore|berth|ship|stern|hull|port|beach|pool/i,'M3 19H37L30 28H10ZM12 19V10H25L30 19M17 10V5M3 33Q8 29 13 33T23 33T33 33'],
+ [/stairs|ladder|steps|upper|climb|terrace|tower|floor/i,'M4 33H13V24H22V15H31V6H37M4 20L17 7M7 7H17V17'],
+ [/switch|motor|timer|fuse|tank|panel|lift|pump|wheel/i,'M6 4H34V36H6ZM9 8H16M23 8H30M22 11L13 23H21L18 31L28 18H20Z'],
+ [/exit|door|room|office|reader|entrance|hut|garage|reception|gate|shed|shop|shack|cabin|lab/i,'M6 35V5H29V35M2 35H36M11 35V10L24 13V35M19 24H21M32 13H37V22H32Z'],
+ [/bin|crate|storage|output|ore|barrel|shelf|vendor|trader|cart|cargo|desk/i,'M4 13L20 5L36 13V29L20 36L4 29ZM4 13L20 21L36 13M20 21V36M12 9L28 17V23'],
+ [/.*/,'M20 36Q6 21 6 16A14 14 0 1 1 34 16Q34 21 20 36ZM25 16A5 5 0 1 1 15 16A5 5 0 1 1 25 16Z']
+]
+function diagram(m,i){
+ return '<div class="route" aria-label="Route diagram">'+m.route.map((s,j)=>'<a href="#'+m.id+'" data-jump="'+j+'" class="'+(i===j?'here':'')+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+icons.find(([re])=>re.test(s))[1]+'"/></svg><span>'+s+'</span></a>').join('')+'</div>'
+}
 function detail(m){
- view.innerHTML='<div class="row"><a class="btn" href="#">‹ Vsi vodiči</a><button data-star="'+m.id+'">'+(star(m)?'★ Shranjeno':'☆ Dodaj med priljubljene')+'</button></div><small class="'+color(m)+'">'+m.group+' · '+m.level+'/5</small><h1>'+m.title+'</h1><div class="facts">'+[['Vzemi',m.req],['RAD · '+m.rad[0],m.rad[1]],['Kaj pričakovati',m.danger],['Izplen',m.gain]].map(([k,v])=>'<div class="box"><small>'+k+'</small>'+v+'</div>').join('')+'</div>'+picture(m.pic,m.title)+'<div class="row"><h2 id="counter"></h2><button id="reset">Začni znova</button></div>'+m.steps.map(([s,photos],i)=>'<section class="step"><label><input type="checkbox" value="'+i+'" '+(checks(m).includes(i)?'checked':'')+'><span><strong>0'+(i+1)+'</strong>'+s+'</span></label>'+(photos.length?'<div class="shots">'+photos.map(p=>picture(p,m.title)).join('')+'</div>':'')+'</section>').join('')+'<aside><small>Namig za ekipo</small><br>'+m.tip+'</aside><div class="row"><a href="#" class="btn">‹ Na seznam</a><a class="btn" href="#'+data[(data.indexOf(m)+1)%data.length].id+'">Naslednji vodič ›</a></div>'
- update(m)
+ view.innerHTML='<div class="row"><a class="btn" href="#">‹ All guides</a><button data-star="'+m.id+'">'+(star(m)?'★ Saved':'☆ Add to favorites')+'</button></div><small class="'+color(m)+'">'+m.group+' · Difficulty '+m.level+'/5</small><h1>'+m.title+'</h1><div class="facts">'+[['Bring',m.req],['RAD · '+m.rad[0],m.rad[1]],['What to expect',m.danger],['Loot & services',m.gain]].map(([k,v])=>'<div class="box"><small>'+k+'</small>'+v+'</div>').join('')+'</div>'+picture(m.pic,m.title)+'<h2>Walkthrough</h2>'+m.steps.map(([s,photos],i)=>'<section class="step" id="step'+i+'"><h3><strong>0'+(i+1)+'</strong> '+m.route[i]+'</h3><p>'+s+'</p>'+diagram(m,i)+(photos.length?'<div class="shots">'+photos.map(p=>picture(p,m.title)).join('')+'</div>':'')+'</section>').join('')+'<aside><small>Team tip</small><br>'+m.tip+'</aside><div class="row"><a href="#" class="btn">‹ All guides</a><a class="btn" href="#'+data[(data.indexOf(m)+1)%data.length].id+'">Next guide ›</a></div>'
 }
 const current=()=>data.find(m=>m.id===location.hash.slice(1))
-function update(m){$('#counter').textContent=(num(m)==4?'✓ Opravljeno':'Koraki')+' · '+num(m)+'/4'}
 function route(){
  if(modal.open)modal.close()
  const m=current()
  if(!home.hidden&&m)pos=scrollY
- home.hidden=!!m;view.hidden=!m;document.title=(m?m.title:'Monumenti')+' • Rust vodič'
+ home.hidden=!!m;view.hidden=!m;document.title=(m?m.title:'Monuments')+' • Rust Guide'
  if(m)detail(m);else draw()
  window.scrollTo(0,m?0:pos)
 }
 history.scrollRestoration='manual';window.onhashchange=route
 q.oninput=sort.onchange=draw
-view.onchange=e=>{const m=current();state.checks[m.id]=[...view.querySelectorAll('input:checked')].map(i=>+i.value);save();update(m)}
 function popup(html,z=false){modal.classList.toggle('zoom',z);$('#body').innerHTML=html;modal.showModal();modal.scrollTop=0}
 document.onclick=e=>{
+ const jump=e.target.closest('[data-jump]')
+ if(jump){e.preventDefault();$('#step'+jump.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return}
  const b=e.target.closest('button')
  if(e.target==modal||e.target.closest('.close'))return modal.close()
  if(!b)return
- if(b.dataset.zoom)return popup('<img alt="Povečava" src="img/'+b.dataset.zoom+'.webp">',true)
- if(b.dataset.star){let id=b.dataset.star;state.stars=state.stars.includes(id)?state.stars.filter(x=>x!=id):state.stars.concat(id);save();if(current())return detail(current())}
+ if(b.dataset.zoom)return popup('<img alt="Enlarged screenshot" src="img/'+b.dataset.zoom+'.webp">',true)
+ if(b.dataset.star){let id=b.dataset.star;stars=stars.includes(id)?stars.filter(x=>x!=id):stars.concat(id);save();if(current())return detail(current())}
  if(b.hasAttribute('data-g'))group=b.dataset.g
- if(b.id=='stars'){fav=!fav;group='';incomplete=false;q.value='';if(current()){pos=0;location.hash='';return}}
- if(b.id=='unfinished')incomplete=!incomplete
- if(b.id=='clear'){fav=incomplete=false;group=q.value=sort.value=''}
- if(b.id=='reset'){const m=current();if(num(m)&&confirm('Počistim odkljukane korake za '+m.title+'?')){delete state.checks[m.id];save();detail(m)}return}
- if(b.id=='info')return popup('<h2>Kartice in RAD</h2><p>Za prvi krog poskusite <a href="#oxums-gas-station">Oxum’s</a> → <a href="#sewer-branch">Sewer Branch</a> → <a href="#water-treatment-plant">Water Treatment</a>.</p><p class="green">Zelena kartica</p>Poglej na mizo pri Oxum’s ali Lighthouse. Za zeleno uganko vzemi še Electric Fuse. V sobi poišči modro kartico.<p class="blue">Modra kartica</p>V modrih sobah išči rdečo kartico in strani. Za Airfield vzemi še zeleno kartico in dve varovalki.<p class="red">Rdeča kartica</p>Preveri vse predpogoje. Military Tunnels zahteva vse tri barve. Heavy Fuse je za ločeno omrežje elektrarne.<h2>Zaščita pred sevanjem</h2>V inventarju preveri skupno zaščito. 11 % in 26 % vključujeta točko rezerve. Pri 50 % lahko v najmočnejših conah še vedno prejemaš dozo. Če narašča, se umakni.'+['11 %','26 %','50 %'].map(v=>'<p><b>'+v+'</b><br>'+data.filter(m=>m.rad[0]==v).map(m=>'<a href="#'+m.id+'">'+m.title+'</a>').join(' · ')+'</p>').join('')+'<h2>Načrti</h2>10 fragmentov lahko spremeniš v stran za T2. Knjige za T3 poišči v zahtevnejših sobah in zaklenjenih zabojih.')
- if(b.id=='refs')return popup('<h2>Viri in opombe</h2><p>Napredek in priljubljeni se shranjujejo v tem brskalniku. Vsak igralec ima svoj seznam. S povezavo v naslovni vrstici lahko deliš odprti vodič.</p><p>Slike so za orientacijo. Starejši posnetki Rustafied se lahko razlikujejo od trenutnega videza. Pri slikah so navedeni viri. Ocene težavnosti so okvirne, pojav NPC-jev in plen se lahko razlikujeta.</p><a href="https://rusthelp.com/monuments">RustHelp</a> · <a href="https://rustlite.com/wiki/radiation">RustLite – sevanje</a> · <a href="https://rust.facepunch.com/news/printed_and_polished">Facepunch – načrti</a> · <a href="https://rust.facepunch.com/news/power-trip">Električno omrežje</a> · <a href="https://rusttoolhub.com/en/guides/monuments">Rust Tool Hub</a> · <a href="https://spawnpass.com/rust/guides/missile-silo">SpawnPass</a>')
+ if(b.id=='stars'){fav=!fav;group='';q.value='';if(current()){pos=0;location.hash='';return}}
+ if(b.id=='clear'){fav=false;group=q.value=sort.value=''}
+ if(b.id=='info')return popup('<h2>Keycards & radiation</h2><p>First run: <a href="#oxums-gas-station">Oxum’s</a> → <a href="#sewer-branch">Sewer Branch</a> → <a href="#water-treatment-plant">Water Treatment</a>.</p><p class="green">Green Keycard</p>Check the desk at Oxum’s or Lighthouse. Bring an Electric Fuse to a green puzzle. Look for a Blue Keycard inside.<p class="blue">Blue Keycard</p>Look for a Red Keycard and Blueprint Pages in blue rooms. Airfield also requires a Green Keycard and two Electric Fuses.<p class="red">Red Keycard</p>Check the requirements first. Military Tunnels needs all three colors. Heavy Fuses power the separate island grid.<h2>Radiation protection</h2>Check total protection in your inventory. 11% and 26% include one extra point. At 50% you can still take radiation in hotspots. Leave if your dose rises.'+['11%','26%','50%'].map(v=>'<p><b>'+v+'</b><br>'+data.filter(m=>m.rad[0]==v).map(m=>'<a href="#'+m.id+'">'+m.title+'</a>').join(' · ')+'</p>').join('')+'<h2>Blueprints</h2>Upgrade 10 Blueprint Fragments to one Blueprint Page for Tier 2. Find Tier 3 Blueprint Books in advanced rooms and Locked Crates.')
+ if(b.id=='refs')return popup('<h2>Sources & notes</h2><p>Favorites stay in this browser. Share the URL of an open guide to send it to your team.</p><p>Route diagrams show the order of landmarks, not their geographic position. Area reference images show the surroundings. Older Rustafied screenshots may look different today. Difficulty is an estimate. NPCs and loot can vary.</p><a href="https://rusthelp.com/monuments">RustHelp</a> · <a href="https://rustlite.com/wiki/radiation">RustLite – Radiation</a> · <a href="https://rust.facepunch.com/news/printed_and_polished">Facepunch – Blueprints</a> · <a href="https://rust.facepunch.com/news/power-trip">Power grid</a> · <a href="https://rusttoolhub.com/en/guides/monuments">Rust Tool Hub</a> · <a href="https://spawnpass.com/rust/guides/missile-silo">SpawnPass</a>')
  draw()
 }
 modal.addEventListener('click',e=>{if(e.target.closest('a'))modal.close()})

@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="sl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Vodnik po monumentih</title>
-<link rel="stylesheet" href="style.css">
-<header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>VODNIK</span></a><button id="info">Kartice in RAD</button><button id="stars" aria-label="Priljubljeni">☆ <span>Priljubljeni</span></button></div></header>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Monument Guide</title>
+<link rel="stylesheet" href="style.css?v=2">
+<header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>GUIDE</span></a><button id="info">Cards & RAD</button><button id="stars" aria-label="Favorites">☆ <span>Favorites</span></button></div></header>
 <main class="wrap">
 <section id="home">
-<div class="hero"><small>RUST PC &nbsp; / &nbsp; VANILLA</small><h1>Monumenti</h1><p id="stat"></p><div class="track"><b id="progress"></b></div></div>
-<div class="tools"><input type="search" id="search" placeholder="Išči po imenu, opremi, plenu ali korakih …" aria-label="Iskanje"><select id="sort" aria-label="Razvrsti"><option value="">Po skupinah</option><option value="az">Po abecedi</option><option value="level">Od lažjih</option><option value="rad">Po zaščiti RAD</option></select></div>
+<div class="hero"><small>RUST PC &nbsp; / &nbsp; VANILLA</small><h1>Monuments</h1><p>47 locations · Keycards, radiation and loot routes</p></div>
+<div class="tools"><input type="search" id="search" placeholder="Search monuments, gear, loot or steps …" aria-label="Search"><select id="sort" aria-label="Sort by"><option value="">By category</option><option value="az">A to Z</option><option value="level">Easiest first</option><option value="rad">By RAD protection</option></select></div>
 <nav id="filters"></nav>
-<div class="row"><strong id="count" aria-live="polite"></strong><button id="unfinished">Samo nedokončani</button></div>
+<div class="row"><strong id="count" aria-live="polite"></strong></div>
 <div id="grid"></div></section>
 <article hidden id="detail"></article>
-<footer>Neuradni slovenski vodič za Rust PC · 16. 12. 2026 · <button id="refs">Viri in opombe</button></footer>
+<footer>Unofficial Rust PC guide · 16. 12. 2026 · <button id="refs">Sources & notes</button></footer>
 </main>
-<dialog id="modal"><button class="close" aria-label="Zapri">×</button><div id="body"></div></dialog>
-<script src="data.js"></script><script src="app.js"></script></html>
+<dialog id="modal"><button class="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<script src="data.js?v=2"></script><script src="app.js?v=2"></script></html>
+

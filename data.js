@@ -2,1064 +2,1304 @@ const data = [
  {
   "id": "oxums-gas-station",
   "title": "Oxum’s Gas Station",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 1,
-  "req": "Brez kartice in varovalke • prostor za hrano in komponente",
-  "danger": "Brez NPC-jev in sevanja. Cesta in garaža privabljata igralce.",
-  "gain": "Zelena kartica, hrana, deli vozil, recycler",
+  "req": "No keycard or fuse • Leave room for food and components",
+  "danger": "No scientists or radiation. The road and garage attract players.",
+  "gain": "Green Keycard, food, vehicle parts, Recycler",
   "steps": [
    [
-    "Začni pod nadstreškom. Poglej v prodajalno in skozi okna preveri, ali kdo že uporablja garažo.",
+    "Start under the canopy. Look through the shop windows to see if someone is using the garage.",
     []
    ],
    [
-    "Pojdi za pult v zadnjo pisarno. Preglej mizo, saj zelena kartica leži prosto in je ne najdeš v zaboju.",
+    "Go behind the counter into the back office. Check the desk. The Green Keycard spawns in the open, outside the crates.",
+    [
+     [
+      "0_1",
+      "Rustafied",
+      "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
+      "Oxum’s Gas Station • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Grab food from the shop. Check the garage shelves, the inspection pit and the roof access.",
     []
    ],
    [
-    "V prodajalni poberi hrano. V garaži preglej police in prostor pod nivojem tal. Preveri še dostop na streho.",
-    []
-   ],
-   [
-    "Recikliraj v krajših serijah. Kartico in varovalke odnesi domov ločeno od materiala.",
+    "Recycle in small batches. Keep keycards and Electric Fuses separate from the recycling pile.",
     []
    ]
   ],
-  "tip": "Če kartice ni, poskusi pri Lighthouse. Za naslednji obisk Sewer Branch prihrani eno navadno varovalko.",
+  "tip": "If the card is gone, try Lighthouse. Save one Electric Fuse for Sewer Branch.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "oxums-gas-station",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/oxums-gas-station"
+  ],
+  "route": [
+   "Canopy",
+   "Back office desk",
+   "Shop & garage pit",
+   "Recycler"
   ]
  },
  {
   "id": "abandoned-supermarket",
   "title": "Abandoned Supermarket",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 1,
-  "req": "Brez kartice • nekaj prostih mest za hrano",
-  "danger": "Brez stalnih znanstvenikov. Dolge police zakrivajo pregled.",
-  "gain": "Zelena kartica, hrana, recycler",
+  "req": "No keycard • Leave space for food",
+  "danger": "No scientists or radiation. Tall shelves block your view.",
+  "gain": "Green Keycard, food, Recycler",
   "steps": [
    [
-    "Vstopi skozi trgovino in preglej blagajne ter prehode med policami. Hrano razdeli še pred odhodom.",
+    "Check the tills and aisles. Split the food among the group before leaving.",
     []
    ],
    [
-    "Skozi vrata za prodajnim prostorom poišči pisarno. Poglej na mizo pri računalniku.",
+    "Go through the door behind the sales floor. Check the office desk by the computer.",
+    [
+     [
+      "0_4",
+      "Rustafied",
+      "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
+      "Abandoned Supermarket • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Search the storeroom, loading area and roof. Look for the Recycler near the storage area.",
     []
    ],
    [
-    "Preglej skladišče, zadnjo nakladalno površino in streho. V bližini skladišča poišči recycler.",
-    []
-   ],
-   [
-    "Če je zamrzovalnica brez elektrike, nadaljuj običajni obhod. Delovanje dodatnih naprav je odvisno od elektrarne.",
-    []
+    "If the freezer has no power, continue your run. Extra appliances depend on the island power grid.",
+    [
+     [
+      "f8_10",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/power-trip",
+      "Abandoned Supermarket • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Za običajno zeleno kartico ni treba zagnati Power Plant. Če je pisarna prazna, nadaljuj do bencinske.",
+  "tip": "The card is available even when Power Plant is offline. Try a gas station if the office is empty.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "abandoned-supermarket",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/abandoned-supermarket"
+  ],
+  "route": [
+   "Shop aisles",
+   "Back office desk",
+   "Loading area",
+   "Freezer"
   ]
  },
  {
   "id": "lighthouse",
   "title": "Lighthouse",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 1,
-  "req": "Brez kartice • za prečkanje vode načrtuj suho pot nazaj",
-  "danger": "Brez sevanja in znanstvenikov. Nevarnost padca in ohlajanja v vodi.",
-  "gain": "Zelena kartica, recycler, sodi",
+  "req": "No keycard • Plan a dry route back",
+  "danger": "No scientists or radiation. Watch for falls and cold water.",
+  "gain": "Green Keycard, Recycler, crates and barrels",
   "steps": [
    [
-    "S kopnega preveri pot po skalah oziroma mostičku. Na nekaterih obalah je treba del poti preplavati.",
+    "From shore, look for a rocky crossing or walkway. Some locations require a short swim.",
     []
    ],
    [
-    "V spodnjem delu svetilnika poišči notranjo sobo z mizo. Preveri površino mize in tla ob njej.",
+    "Find the room with a desk in the lower part of the lighthouse. Check the desk and the floor beside it.",
+    [
+     [
+      "0_3",
+      "Rustafied",
+      "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
+      "Lighthouse • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Explore the outside platforms and stairs one level at a time. Only take crates you can reach safely.",
     []
    ],
    [
-    "Obišči zunanje ploščadi in stopnice po nadstropjih. Na vrhu poberi le dosegljive zaboje.",
-    []
-   ],
-   [
-    "Pred odhodom uporabi recycler in se vrni po stopnicah. Ob snežni obali se najprej posuši.",
+    "Recycle before leaving and take the stairs back down. Dry off before heading into snow.",
     []
    ]
   ],
-  "tip": "Dobra rezervna točka za zeleno kartico. Izberi Lighthouse, kadar je na glavni cesti preveč prometa.",
+  "tip": "A good backup Green Keycard spawn when the main road is busy.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "lighthouse",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/lighthouse"
+  ],
+  "route": [
+   "Shore crossing",
+   "Lower room",
+   "Upper platforms",
+   "Recycler & stairs"
   ]
  },
  {
   "id": "mining-outpost",
   "title": "Mining Outpost",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 1,
-  "req": "Brez kartice • prinesi odvečne komponente",
-  "danger": "Brez NPC-jev in sevanja. Odprta hala ima več vhodov.",
-  "gain": "Recycler, klop za popravila, zaboji",
+  "req": "No keycard • Bring spare components",
+  "danger": "No radiation or scientists. The warehouse has several entrances.",
+  "gain": "Recycler, Repair Bench, crates",
   "steps": [
    [
-    "Prepoznaj odprto skladišče ob cesti. Najprej preveri oba konca stavbe in pot skozi sredino.",
+    "Look for the open roadside warehouse. Check both ends and the path through the middle.",
     []
    ],
    [
-    "Obišči police ob stenah, kotičke za paletami in zunanji rob hale. Loči komponente za gradnjo od odvečnih.",
+    "Search the wall shelves, gaps behind pallets and the outside perimeter. Set aside building supplies.",
     []
    ],
    [
-    "V zelenem recyclerju predelaj le dogovorjene predmete. Redno pobiraj izdelke iz spodnjih rež.",
+    "Put surplus items in the green Recycler. Collect the output from the lower slots regularly.",
     []
    ],
    [
-    "Pri klopi preveri strošek popravila oblačil in orodja. Odnesi zalogo domov, preden nadaljuješ ob cesti.",
+    "Check clothing and tool repair costs at the Repair Bench. Bank your haul before continuing down the road.",
     []
    ]
   ],
-  "tip": "Mining Outpost je javno skladišče. Varno mesto s trgovci je na zemljevidu označeno samo kot Outpost.",
+  "tip": "Mining Outpost is a public warehouse. The safe zone with shops is called Outpost.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "mining-outpost",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/mining-outpost"
+  ],
+  "route": [
+   "Warehouse entrance",
+   "Wall shelves",
+   "Green Recycler",
+   "Repair Bench"
   ]
  },
  {
   "id": "abandoned-cabins",
   "title": "Abandoned Cabins",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 1,
-  "req": "Brez kartice • obutev in proste reže za rudo",
-  "danger": "Brez sevanja in stalnih znanstvenikov. Pazite na živali in mokra tla.",
-  "gain": "Zelena kartica, žveplo, manjši zaboji",
+  "req": "No keycard • Boots and spare inventory slots",
+  "danger": "No radiation or resident scientists. Watch for wildlife and wet ground.",
+  "gain": "Green Keycard, sulfur, small crates",
   "steps": [
    [
-    "Poišči skupino lesenih koč ob plitvini. Oglej si, katere povezujejo deske in kje se lahko vrneš na suha tla.",
+    "Find the wooden cabins by the shallows. Follow the boardwalks and note the route back to dry land.",
     []
    ],
    [
-    "Preišči notranjost vsake koče. V koči z delovno površino poišči zeleno kartico na pohištvu.",
+    "Search each cabin. Look for a Green Keycard on the furniture in the cabin with a work surface.",
     []
    ],
    [
-    "Ob robu močvirja poberi majhne kose žvepla. Preglej tudi zunanje zaboje med kočami.",
+    "Pick up loose sulfur around the swamp and check the crates between buildings.",
     []
    ],
    [
-    "Odidi po trdnih tleh. Za predelavo načrtuj ločen postanek pri najbližjem recyclerju.",
+    "Leave on dry ground. Plan a separate stop at a Recycler.",
     []
    ]
   ],
-  "tip": "Če se vračaš čez sneg, se izogni plavanju. Mokra oblačila občutno poslabšajo pot.",
+  "tip": "Avoid swimming on the way back through snow. Wet clothes make the cold much worse.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "abandoned-cabins",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/abandoned-cabins"
+  ],
+  "route": [
+   "Boardwalk",
+   "Cabin desk",
+   "Swamp edge",
+   "Dry path out"
   ]
  },
  {
   "id": "junkyard",
   "title": "Junkyard",
-  "group": "Prvi izhodi",
+  "group": "Starter runs",
   "level": 2,
-  "req": "Za kartico nič • za vožnjo z magnetom Low Grade Fuel",
-  "danger": "Brez sevanja in znanstvenikov. Nevarni so premikajoči se stroji in padci.",
-  "gain": "Zelena kartica, recycler, drobilnik vozil",
+  "req": "No card needed • Low Grade Fuel for the crane",
+  "danger": "No radiation or scientists. Watch for moving machinery and drops.",
+  "gain": "Green Keycard, Recycler, car shredder",
   "steps": [
    [
-    "Po poti med kupi pločevine se vzpni proti dvignjeni delovni ploščadi. Pri delovni mizi poišči zeleno kartico.",
+    "Follow the path between scrap piles to the raised work area. Check the workbench for a Green Keycard.",
+    [
+     [
+      "0_2",
+      "Rustafied",
+      "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
+      "Junkyard • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Circle the outer piles and search the containers. Recycle before starting work with the crane.",
     []
    ],
    [
-    "Med vračanjem obkroži zunanje kupe in preveri zabojnike. Recycler uporabi pred daljšim delom s stroji.",
+    "Find the magnet crane, add fuel and check the controls shown in the cab. Pick a suitable wreck.",
     []
    ],
    [
-    "Za predelavo vozil poišči magnetni bager, dodaj gorivo in v kabini preveri prikazane komande. Izberi primerno razbitino.",
-    []
-   ],
-   [
-    "Z magnetom dvigni razbitino, prenesi jo nad drobilnik in spusti. Ko se postopek konča, poberi izdelke pri izhodu.",
+    "Lift the wreck with the magnet, move it above the shredder and release. Collect the output when the machine stops.",
     []
    ]
   ],
-  "tip": "Pred premikom stroja naj se ekipa umakne iz delovnega prostora. Dodatna omrežna soba je ločena od kartice.",
+  "tip": "Keep teammates clear of moving machinery. The grid-powered room is separate from the card spawn.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "junkyard",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/junkyard"
+  ],
+  "route": [
+   "Scrap piles",
+   "Outer containers",
+   "Magnet crane",
+   "Car shredder"
   ]
  },
  {
   "id": "sewer-branch",
   "title": "Sewer Branch",
-  "group": "Zelene uganke",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • oblačila proti sevanju, svetilka",
-  "danger": "Brez znanstvenikov. Sevanje, ozki hodniki in drugi igralci pri izhodu.",
-  "gain": "Modra kartica, 1 stran, zaboji, dva recyclerja",
+  "req": "Green Keycard + 1 Electric Fuse • Radiation protection and a light",
+  "danger": "No scientists. Expect radiation, narrow passages and players near the exit.",
+  "gain": "Blue Keycard, 1 Blueprint Page, crates, 2 Recyclers",
   "steps": [
    [
-    "Na površju poišči majhno rdečo tehnično hiško. Prepoznaj bližnji betonski spust v kanalizacijo, preden začneš.",
+    "Find the small red utility building on the surface. Locate the nearby concrete sewer access before starting.",
     [
      [
       "0_21",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Vhod v rdečo hiško"
+      "Red utility building"
      ]
     ]
    ],
    [
-    "Odpri vhod v hiško. V omarico vstavi varovalko in preklopi stikalo. Preveri zeleno lučko.",
+    "Get inside the red building. Insert the fuse in the box and flip the switch. Check the power light.",
     [
      [
       "0_22",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Varovalka in stikalo"
+      "Fuse box and switch"
      ]
     ]
    ],
    [
-    "Spusti se po bližnjem jašku. Na dnu pri razcepu zavij levo in poišči zelena vrata. Potegni kartico čez čitalnik.",
+    "Climb down the nearby shaft. Turn left at the junction below and swipe your Green Keycard at the powered door.",
     [
      [
       "0_23",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Spust v kanal"
+      "Sewer access"
      ]
     ]
    ],
    [
-    "Sledi hodniku do prostora s pisarniško opremo. Z mize vzemi modro kartico in poišči stran, nato preglej zaboje.",
+    "Follow the passage to the office area. Take the Blue Keycard from the desk, find the page and check the crates.",
     [
      [
       "0_24",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Zeleni čitalnik"
+      "Green reader"
      ]
     ]
    ]
   ],
-  "tip": "V temi se hitro zamenja smer. Če vidiš le navadne cevi, se vrni do razcepa pod jaškom. Za izhod sledi stopnicam ali lestvi.",
+  "tip": "If you only see pipes, return to the junction below the shaft. Follow the stairs or ladder to get out.",
   "rad": [
-   "11 %",
-   "Za obisk vseh običajnih con do 10 rad/s."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "sewer-branch",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/sewer-branch"
+  ],
+  "route": [
+   "Red utility hut",
+   "Fuse & switch",
+   "Shaft → left",
+   "Green door → office"
   ]
  },
  {
   "id": "satellite-dish",
   "title": "Satellite Dish",
-  "group": "Zelene uganke",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • zaščita pred sevanjem 11 %",
-  "danger": "Brez stalnih znanstvenikov. Pobočje je odprto in dobro vidno.",
-  "gain": "Modra kartica, 1 stran, dva zaboja",
+  "req": "Green Keycard + 1 Electric Fuse • 11% radiation protection",
+  "danger": "No resident scientists. The hillside is exposed.",
+  "gain": "Blue Keycard, 1 Blueprint Page, 2 crates",
   "steps": [
    [
-    "Pod antenami poišči dve majhni pločevinasti hiški. Pri eni so vrata z zelenim čitalnikom, druga napaja vrata.",
+    "Find two small metal shacks under the dishes. One has the green reader and the other supplies power.",
     [
      [
       "0_6",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Električna hiška"
+      "Power shack"
      ]
     ]
    ],
    [
-    "Vstopi v hiško brez čitalnika. Na steno v omarico vstavi varovalko.",
+    "Enter the shack without the reader. Place the fuse in the wall box.",
     [
      [
       "0_7",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Zunanje stikalo"
+      "Rear switch"
      ]
     ]
    ],
    [
-    "Pojdi okoli zadnje zunanje stene iste hiške in vklopi stikalo. Preveri, ali ostaja vključeno.",
+    "Go around to the outside rear wall of the same shack. Flip the switch and check that it stays on.",
     [
      [
       "0_8",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Druga hiška"
+      "Second shack"
      ]
     ]
    ],
    [
-    "Steci do druge hiške, uporabi zeleno kartico ter preglej mizo in zaboje. Vrni se po preostanek varovalke.",
+    "Run to the other shack, swipe green and check the desk and crates. Retrieve the fuse if it still has durability.",
     [
      [
       "0_9",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Prostor s kartico"
+      "Card room"
      ]
     ]
    ]
   ],
-  "tip": "Če vrata ostajajo brez toka, preveri zadnjo steno prve hiške. Dogodek s padlim satelitom ima ločene pogoje.",
+  "tip": "If the reader stays dark, check the rear wall of the first shack. The satellite crash event has separate requirements.",
   "rad": [
-   "11 %",
-   "Za obisk vseh običajnih con do 10 rad/s."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "satellite-dish",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/satellite-dish"
+  ],
+  "route": [
+   "Twin shacks",
+   "Fuse box",
+   "Rear switch",
+   "Second shack"
   ]
  },
  {
   "id": "harbor-small",
-  "title": "Harbor • dve nadstropji",
-  "group": "Zelene uganke",
+  "title": "Harbor • Two-story building",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • na pomolu pazi na vodo",
-  "danger": "Običajno brez znanstvenikov na poti. Ob prihodu Cargo Ship se razmere spremenijo.",
-  "gain": "Modra kartica, 1 stran, recycler",
+  "req": "Green Keycard + 1 Electric Fuse • Watch the dock edge",
+  "danger": "Usually no scientists on this route. Expect more activity when Cargo Ship docks.",
+  "gain": "Blue Keycard, 1 Blueprint Page, Recycler",
   "steps": [
    [
-    "Poišči dvonadstropno stavbo z zunanjimi stopnicami. Če je zeleni čitalnik zgoraj, sledi tej poti.",
+    "Find a two-story building with outside stairs. Use this route if the green reader is upstairs.",
     [
      [
       "0_11",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Stavba s stopnicami"
+      "Building with stairs"
      ]
     ]
    ],
    [
-    "V pritličju odpri omarico in vanjo vstavi varovalko. Preklopi stikalo poleg nje.",
+    "Insert the fuse in the ground-floor box. Turn on the switch beside it.",
     [
      [
       "0_12",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Spodnja omarica"
+      "Lower fuse box"
      ]
     ]
    ],
    [
-    "Pojdi ven in po stopnicah iste stavbe do vrha. Ko se prižge čitalnik, uporabi zeleno kartico.",
+    "Go outside and climb the stairs on the same building. Swipe your Green Keycard when the reader lights up.",
     [
      [
       "0_13",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Zgornja vrata"
+      "Upstairs door"
      ]
     ]
    ],
    [
-    "Vzemi modro kartico z mize, stran in vsebino zaboja. Preveri, ali lahko v pritličju vzameš še uporabno varovalko.",
+    "Take the Blue Keycard from the desk, collect the page and open the crate. Retrieve your fuse downstairs if possible.",
     [
      [
       "0_14",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Pisarna"
+      "Office"
      ]
     ]
    ]
   ],
-  "tip": "Če v nadstropju ni čitalnika, odpri naslednje poglavje. Po prenovi se oblika pristanišč razlikuje, zato glej stavbe.",
+  "tip": "No reader upstairs? Try the hangar walkthrough next. Identify the layout by its buildings.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "harbor-small",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/harbor-small"
+  ],
+  "route": [
+   "Outside stairs",
+   "Ground floor",
+   "Upper door",
+   "Office desk"
   ]
  },
  {
   "id": "harbor-large",
-  "title": "Harbor • hangar",
-  "group": "Zelene uganke",
+  "title": "Harbor • Hangar",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • prej poišči oba objekta",
-  "danger": "Pomoli, voda in obiskovalci z ladje. Ob prihodu ladje so lahko blizu NPC-ji.",
-  "gain": "Modra kartica, 1 stran, recycler",
+  "req": "Green Keycard + 1 Electric Fuse • Locate both buildings first",
+  "danger": "Open docks and water. Players and scientists may arrive with Cargo Ship.",
+  "gain": "Blue Keycard, 1 Blueprint Page, Recycler",
   "steps": [
    [
-    "Prepoznaj malo električno stavbo ob veliki hali. Oglej si vstop v halo in položaj pisarne v notranjosti.",
+    "Find the small utility building beside a large hangar. Check the hangar entrance and the office inside.",
     []
    ],
    [
-    "Na zunanji steni male stavbe poišči stikalo. V notranji omarici namesti varovalko in preveri, da je stikalo vključeno.",
+    "Find the switch on the outside wall. Insert the fuse inside the small building and make sure the switch is on.",
     [
      [
       "0_16",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Zunanje stikalo"
+      "Outside switch"
      ],
      [
       "0_17",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Omarica v hiški"
+      "Inside fuse box"
      ]
     ]
    ],
    [
-    "Prečkaj pot do velikega hangarja. Z glavnega vhoda poglej proti zadnjemu desnemu delu hale.",
+    "Cross to the hangar. From the main entrance, look towards the back right corner.",
     [
      [
       "0_18",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Vstop v hangar"
+      "Hangar entrance"
      ]
     ]
    ],
    [
-    "Poišči zelena vrata notranje pisarne. Uporabi kartico in poberi modro kartico, stran ter zaboje.",
+    "Find the office with the green reader. Swipe your card and collect the Blue Keycard, page and crates.",
     [
      [
       "0_19",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzle-basic-green-solutions",
-      "Notranja pisarna"
+      "Inner office"
      ]
     ]
    ]
   ],
-  "tip": "Če ne najdeš pisarne, obidi notranji rob hale. Običajna varovalka spada v ločeno hiško zunaj.",
+  "tip": "Follow the inner wall if you miss the office. The fuse belongs in the separate utility building outside.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "harbor-large",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/harbor-large"
+  ],
+  "route": [
+   "Hangar & hut",
+   "Utility hut",
+   "Back right corner",
+   "Green office"
   ]
  },
  {
   "id": "the-dome",
   "title": "The Dome",
-  "group": "Zelene uganke",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • za vzpon zaščita 11 %",
-  "danger": "Brez znanstvenikov. Padci s cevi in sevanje na posameznih mestih.",
-  "gain": "Modra kartica, 1 stran, recycler in ločen vzpon",
+  "req": "Green Keycard + 1 Electric Fuse • 11% radiation protection for the climb",
+  "danger": "No scientists. Watch for falls from pipes and pockets of radiation.",
+  "gain": "Blue Keycard, 1 Blueprint Page, Recycler and a separate climb",
   "steps": [
    [
-    "Ostani pri tleh. Pri običajnem začetku vzpona ob ceveh in lestvi poišči majhno kovinsko hiško.",
+    "Stay at ground level. Find the small metal shack beside the pipes and ladder at the usual starting point for the climb.",
+    [
+     [
+      "f20_3",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/meta-shift",
+      "The Dome • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Insert the fuse in the wall box. Go outside and activate the timer on the exterior wall.",
     []
    ],
    [
-    "V stensko omarico namesti varovalko. Stopi ven in na zunanji steni sproži časovno stikalo.",
+    "Find the second metal shack near the fuel tanks. Swipe green, take the Blue Keycard and check the room by the Recycler.",
     []
    ],
    [
-    "Pri rezervoarjih poišči drugo kovinsko hiško. Uporabi zeleno kartico, poberi modro in preglej prostor pri recyclerju.",
-    []
-   ],
-   [
-    "Če želite še na vrh, se vrnite k velikim cevem. Po cevi stopite na obodni podest, sledite prehodom skozi kroglo in lestvam na streho.",
-    []
+    "For the roof, return to the big pipes. Walk up to the outer platform, follow the passages through the sphere and take the ladders up.",
+    [
+     [
+      "f20_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/meta-shift",
+      "The Dome • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Za kartico vzpon ni potreben. Na ozkih prehodih naj gre vsak posebej, da se ne prerivate. Za spust uporabi isto pot.",
+  "tip": "You can get the card without climbing. Take narrow sections one at a time and use the same route down.",
   "rad": [
-   "11 %",
-   "Za obisk vseh običajnih con do 10 rad/s."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "the-dome",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/the-dome"
+  ],
+  "route": [
+   "Pipe ladder",
+   "Fuse & timer",
+   "Tank-side shack",
+   "Roof climb"
   ]
  },
  {
   "id": "ferry-terminal",
   "title": "Ferry Terminal",
-  "group": "Zelene uganke",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • zeleno lahko najdeš tudi tukaj",
-  "danger": "Brez sevanja in stalnih znanstvenikov. Več vhodov s ceste in obale.",
-  "gain": "Modra kartica, 1 stran, dva zaboja, recycler",
+  "req": "Green Keycard + 1 Electric Fuse • A green card can spawn on site",
+  "danger": "No radiation or resident scientists. Multiple entrances from shore and road.",
+  "gain": "Blue Keycard, 1 Blueprint Page, 2 crates, Recycler",
   "steps": [
    [
-    "Poišči dolgo osrednjo zastekljeno stavbo. Sprehodite se od enega konca do drugega in locirajte pisarne ter zelena vrata.",
-    []
+    "Find the long glass terminal in the middle. Walk from end to end to locate the offices and green door.",
+    [
+     [
+      "f4_22",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/deep-sea",
+      "Ferry Terminal • Area reference"
+     ]
+    ]
    ],
    [
-    "Na koncu z omarico vstavi varovalko. Pri njej je stikalo. Vklopi ga, ko je soigralec že na nasprotnem koncu.",
-    []
+    "Insert the fuse at the end with the fuse box. Flip the switch beside it once a teammate is waiting at the other end.",
+    [
+     [
+      "f4_24",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/deep-sea",
+      "Ferry Terminal • Area reference"
+     ]
+    ]
    ],
    [
-    "Po terminalu pojdi do nasprotnega krila. Na zelenem čitalniku uporabi kartico. Na zavrtenih mapah se ravnaj po stavbi.",
-    []
+    "Cross the terminal to the opposite wing. Swipe green. Use the building as a landmark since the map orientation varies.",
+    [
+     [
+      "f4_26",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/deep-sea",
+      "Ferry Terminal • Area reference"
+     ]
+    ]
    ],
    [
-    "V pisarni poišči modro kartico in stran. Pri odhodu preveri še recycler in raziskovalno mizo.",
-    []
+    "Collect the Blue Keycard and page in the office. Check the Recycler and Research Table before leaving.",
+    [
+     [
+      "f4_28",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/deep-sea",
+      "Ferry Terminal • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Dodatna soba na električnem omrežju je ločena. Če vidiš indikator elektrarne, poišči običajna zelena vrata.",
+  "tip": "The grid-powered room is separate. If you see a Power Plant indicator, look for the regular green door.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "ferry-terminal",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/ferry-terminal"
+  ],
+  "route": [
+   "Glass terminal",
+   "Fuse end",
+   "Opposite wing",
+   "Office desk"
   ]
  },
  {
   "id": "radtown",
   "title": "Radtown",
-  "group": "Zelene uganke",
+  "group": "Green puzzles",
   "level": 2,
-  "req": "Zelena + 1 Electric Fuse • zaščita 26 %",
-  "danger": "Brez znanstvenikov. Med ruševinami so lokalna žarišča sevanja.",
-  "gain": "Modra kartica, 1 stran, dva vojaška zaboja",
+  "req": "Green Keycard + 1 Electric Fuse • 26% radiation protection",
+  "danger": "No scientists. Local radiation hotspots among the ruins.",
+  "gain": "Blue Keycard, 1 Blueprint Page, 2 Military Crates",
   "steps": [
    [
-    "Med poškodovanimi stavbami poišči del z garažami. Preglej nižji nivo stavbe ob njih.",
-    []
+    "Find the garages among the damaged buildings. Look on the lower level of the adjacent building.",
+    [
+     [
+      "f5_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/world_update_2",
+      "Radtown • Area reference"
+     ]
+    ]
    ],
    [
-    "V spodnjem prostoru najdi omarico in povezano stikalo. Pred vklopom poišči dostop do zgornjega nivoja.",
-    []
+    "Locate the fuse box and its switch. Find the way upstairs before turning on power.",
+    [
+     [
+      "f5_2",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/world_update_2",
+      "Radtown • Area reference"
+     ]
+    ]
    ],
    [
-    "Vstavi varovalko, vključi stikalo in se povzpni do zelenih vrat. Uporabi kartico.",
-    []
+    "Insert the fuse, flip the switch and climb to the green door. Swipe your card.",
+    [
+     [
+      "f5_3",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/world_update_2",
+      "Radtown • Area reference"
+     ]
+    ]
    ],
    [
-    "V sobi preglej površine, poberi modro kartico in stran ter odpri zaboje. Vrni se po že preverjeni poti.",
-    []
+    "Check the work surfaces for the Blue Keycard and page. Open the crates and retrace your route.",
+    [
+     [
+      "f5_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/world_update_2",
+      "Radtown • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Če števec sevanja hitro raste, se umakni za vogal. Dodatna omrežna soba potrebuje aktivno elektrarno.",
+  "tip": "Back out of any radiation hotspot if your meter rises. The extra grid room requires an active Power Plant.",
   "rad": [
-   "26 %",
-   "Za močnejše dele do 25 rad/s. Zunaj je sevanje lahko nižje."
+   "26%",
+   "For stronger zones up to 25 rad/s. Exposure varies by room."
   ],
   "pic": [
    "radtown",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/radtown"
+  ],
+  "route": [
+   "Garage block",
+   "Lower floor",
+   "Upstairs reader",
+   "Card room"
   ]
  },
  {
   "id": "water-treatment-plant",
   "title": "Water Treatment Plant",
-  "group": "Modre uganke",
+  "group": "Blue puzzles",
   "level": 3,
-  "req": "Modra + 1 Electric Fuse • za prvi prostor zadostuje kolo na vratih",
-  "danger": "Brez stalnih znanstvenikov. Bazeni, lokalno sevanje in promet med stavbami.",
-  "gain": "Skupaj 3 strani, rdeča kartica in dizel",
+  "req": "Blue Keycard + 1 Electric Fuse • The first room only requires the wheel",
+  "danger": "No resident scientists. Pools, radiation pockets and players moving between buildings.",
+  "gain": "3 Blueprint Pages in total, Red Keycard and Diesel Fuel",
   "steps": [
    [
-    "Poišči sredinsko stavbo z velikimi dvižnimi vrati in kolesom. Drži E na kolesu, dokler je prehod dovolj visok. Vstopite skupaj.",
+    "Find the central building with a large roller door. Hold E on the wheel until the opening is high enough. Enter together.",
     [
      [
       "1_32",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Kolo dvižnih vrat"
+      "Wheel-operated door"
      ]
     ]
    ],
    [
-    "Preglej prvi del za samostojno stran in zaboje. Zgoraj v stranski pisarni vstavi varovalko v levo omarico in sproži timer.",
+    "Search the first area for a separate page and crates. Upstairs in the side office, insert the fuse in the box on the left and start the timer.",
     [
      [
       "1_33",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Timer v nadstropju"
+      "Upstairs timer"
      ]
     ]
    ],
    [
-    "Odidi do ločene stavbe z zunanjimi stopnicami. V zgornjem nadstropju uporabi modro kartico.",
+    "Go to the separate building with exterior stairs. Swipe your Blue Keycard upstairs.",
     [
      [
       "1_34",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Druga stavba"
+      "Second building"
      ],
      [
       "1_35",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Modra vrata"
+      "Blue reader"
      ]
     ]
    ],
    [
-    "V pisarni poberi rdečo kartico in dve strani. Za izhod v zadnji pisarni poišči stikalo za odpiranje vrat.",
+    "Take the Red Keycard and two pages. Find the exit switch in the back office to open the door.",
     [
      [
       "1_36",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Prostor z nagradami"
+      "Loot room"
      ],
      [
       "1_37",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Stikalo za izhod"
+      "Exit switch"
      ]
     ]
    ]
   ],
-  "tip": "Če modre še nimate, obiščite samo prostor za dvižnimi vrati. Za ta del ne porabite varovalke.",
+  "tip": "Without a blue card, stick to the roller door room. Save your fuse for the next run.",
   "rad": [
-   "26 %",
-   "Za močnejše dele do 25 rad/s. Zunaj je sevanje lahko nižje."
+   "26%",
+   "For stronger zones up to 25 rad/s. Exposure varies by room."
   ],
   "pic": [
    "water-treatment-plant",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/water-treatment-plant"
+  ],
+  "route": [
+   "Wheel door",
+   "Upper office",
+   "Exterior stairs",
+   "Back office exit"
   ]
  },
  {
   "id": "train-yard",
   "title": "Train Yard",
-  "group": "Modre uganke",
+  "group": "Blue puzzles",
   "level": 3,
-  "req": "Modra + 1 Electric Fuse • še zelena za dodatno sobo, zaščita proti sevanju",
-  "danger": "Približno štirje znanstveniki. Več ločenih stavb in visokih stopnišč.",
-  "gain": "Rdeča kartica, 2 strani v modri in 1 v zeleni sobi",
+  "req": "Blue Keycard + 1 Electric Fuse • Green Keycard for the extra room",
+  "danger": "About 4 scientists. Several separate buildings and tall staircases.",
+  "gain": "Red Keycard, 2 pages in the blue room and 1 in the green room",
   "steps": [
    [
-    "V večnadstropni stavbi nasproti glavne poišči prvo stikalo v srednji etaži. Vklopi ga in potrdi položaj ročice.",
+    "In the multi-story building opposite the main one, find the first switch on the middle floor. Flip it and check the lever position.",
     [
      [
       "1_22",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Prva stavba"
+      "First building"
      ],
      [
       "1_23",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Prvo stikalo"
+      "First switch"
      ]
     ]
    ],
    [
-    "Povzpni se na ločen stolp. Na vrhu stopi ven na podest in preklopi drugo stikalo.",
+    "Climb the separate tower. Step onto the top landing outside and flip the second switch.",
     [
      [
       "1_24",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Ločen stolp"
+      "Separate tower"
      ],
      [
       "1_25",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Stikalo zunaj"
+      "Outside switch"
      ]
     ]
    ],
    [
-    "V glavni stavbi pojdi po prvem stopnišču skozi vrata. Zadaj desno vstavi varovalko in vključi tretje stikalo.",
+    "Take the first flight of stairs in the main building and go inside. At the back right, insert the fuse and activate the third switch.",
     [
      [
       "1_26",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Glavna stavba"
+      "Main building"
      ],
      [
       "1_27",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Omarica in stikalo"
+      "Fuse box and switch"
      ]
     ]
    ],
    [
-    "Vrni se na stopnišče. Zelena vrata so v naslednji etaži, modra še višje. Najprej preveri modro sobo in poišči rdečo kartico.",
+    "Return to the stairs. The green room is one level up and the blue room is above it. Prioritize the blue room for the Red Keycard.",
     [
      [
       "1_28",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Zelena soba"
+      "Green room"
      ],
      [
       "1_29",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Modra soba"
+      "Blue room"
      ]
     ]
    ]
   ],
-  "tip": "Če imate samo modro kartico, lahko zeleno sobo izpustite. Če ni elektrike, naj vsak od prvih dveh igralcev preveri svoje stikalo.",
+  "tip": "You can skip the green room. If the reader has no power, have teammates recheck both remote switches.",
   "rad": [
-   "26 %",
-   "Za močnejše dele do 25 rad/s. Zunaj je sevanje lahko nižje."
+   "26%",
+   "For stronger zones up to 25 rad/s. Exposure varies by room."
   ],
   "pic": [
    "train-yard",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/train-yard"
+  ],
+  "route": [
+   "Middle floor",
+   "Tower landing",
+   "Main fuse box",
+   "Green → blue"
   ]
  },
  {
   "id": "power-plant",
   "title": "Power Plant",
-  "group": "Modre uganke",
+  "group": "Blue puzzles",
   "level": 3,
-  "req": "Zelena + modra + 1 Electric Fuse • hazmat, voda in zdravljenje",
-  "danger": "Brez stalnih znanstvenikov. Močna žarišča sevanja do 51 rad/s.",
-  "gain": "Rdeča kartica, skupaj 3 strani, dizel",
+  "req": "Green and Blue Keycards + 1 Electric Fuse • Hazmat Suit, water and healing supplies",
+  "danger": "No resident scientists. Radiation hotspots reach 51 rad/s.",
+  "gain": "Red Keycard, 3 Blueprint Pages in total and Diesel Fuel",
   "steps": [
    [
-    "V vogalni trinadstropni zgradbi pod stopnicami vključi prvo stikalo. Pred nadaljevanjem poišči nizko stavbo s poševno streho.",
+    "Turn on the switch under the stairs in the three-story corner building. Locate the low building with the sloping roof.",
     [
      [
       "1_4",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Vogalna stavba"
+      "Corner building"
      ],
      [
       "1_5",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Pod stopnicami"
+      "Under the stairs"
      ]
     ]
    ],
    [
-    "V nizki stavbi vključi drugo stikalo in timer. Zdaj se čas izteka, zato naj drugi že čaka pred glavno stavbo.",
+    "In the low building, activate the second switch and timer. Have a teammate ready at the main building.",
     [
      [
       "1_6",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Poševna streha"
+      "Sloping roof"
      ],
      [
       "1_7",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Stikalo in timer"
+      "Switch and timer"
      ]
     ]
    ],
    [
-    "Uporabi zeleno kartico na glavni stavbi. V spodnji etaži preklopi tretje stikalo. Po dveh stopniščih pojdi navzgor in za vogalom vstavi varovalko.",
+    "Swipe green at the main building and flip the third switch downstairs. Go up two flights of stairs, turn the corner and insert the fuse.",
     [
      [
       "1_8",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Zeleni vhod"
+      "Green entrance"
      ],
      [
       "1_9",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Tretje stikalo"
+      "Third switch"
      ],
      [
       "1_10",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Zgornja omarica"
+      "Upper fuse box"
      ]
     ]
    ],
    [
-    "Potegni modro kartico. V modrem delu preglej tudi višje nadstropje za rdečo kartico. Ob vrnitvi preveri, ali imate vse strani.",
+    "Swipe blue. Check upstairs in the blue section for the Red Keycard. Account for all three pages on the way out.",
     [
      [
       "1_11",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Modra soba"
+      "Blue room"
      ]
     ]
    ]
   ],
-  "tip": "Če modra vrata niso aktivna, preveri timer v nizki stavbi. Heavy Fuse služi ločenemu električnemu omrežju.",
+  "tip": "If the blue door is offline, check the timer in the low building. Heavy Fuses run the separate island power grid.",
   "rad": [
-   "50 %",
-   "Hazmat. Pri 51 rad/s še vedno prejemaš 1 rad/s. Umakni se."
+   "50%",
+   "Wear a Hazmat Suit. At 51 rad/s you still take 1 rad/s. Leave the hotspot."
   ],
   "pic": [
    "power-plant",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/power-plant"
+  ],
+  "route": [
+   "Under stairs",
+   "Low building",
+   "Main stairs",
+   "Blue room"
   ]
  },
  {
   "id": "airfield",
   "title": "Airfield",
-  "group": "Modre uganke",
+  "group": "Blue puzzles",
   "level": 3,
-  "req": "Zelena + modra + 2 Electric Fuse • svetilka in zaščita 11 %",
-  "danger": "V uganki pričakuj približno tri znanstvenike. Odprta steza in temni tuneli.",
-  "gain": "Rdeča kartica, 2 strani, dizel in zaboji",
+  "req": "Green and Blue Keycards + 2 Electric Fuses • Light and 11% radiation protection",
+  "danger": "Around 3 scientists in the puzzle area. Open runway and dark tunnels.",
+  "gain": "Red Keycard, 2 Blueprint Pages, Diesel Fuel and crates",
   "steps": [
    [
-    "Nasproti hangarjev poišči večjo upravno stavbo. Vstopi skozi levo garažo in poišči sobo na desni.",
+    "Find the office building opposite the hangars. Enter through the left garage and look for the room on your right.",
     [
      [
       "1_13",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Upravna stavba"
+      "Office building"
      ],
      [
       "1_14",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Leva garaža"
+      "Left garage"
      ]
     ]
    ],
    [
-    "Vstavi prvo varovalko in sproži časovnik. Zunaj poišči vhod v podzemni prehod med stavbo in hangarji.",
+    "Insert the first fuse and start the timer. Go outside to the tunnel entrance between the offices and hangars.",
     [
      [
       "1_15",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Prva omarica"
+      "First fuse box"
      ],
      [
       "1_16",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Vhod v tunel"
+      "Tunnel entrance"
      ]
     ]
    ],
    [
-    "Ko si obrnjen proti hangarjem, izberi desno smer v tunelu. Pri zelenih vratih uporabi kartico. V prostoru desno poišči drugo omarico.",
+    "Facing the hangars, take the right-hand route underground. Swipe green and find the second fuse box in the room to the right.",
     [
      [
       "1_17",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Zeleni čitalnik"
+      "Green reader"
      ],
      [
       "1_18",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Druga omarica"
+      "Second fuse box"
      ]
     ]
    ],
    [
-    "Vstavi drugo varovalko. Vrni se do zelenih vrat in uporabi bližnji modri čitalnik. Poberi rdečo kartico in obe strani.",
+    "Insert the second fuse. Return to the green door and swipe the nearby blue reader. Take the Red Keycard and both pages.",
     [
      [
       "1_19",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Modri čitalnik"
+      "Blue reader"
      ],
      [
       "1_20",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-medium-blue-solutions",
-      "Končna soba"
+      "Final room"
      ]
     ]
    ]
   ],
-  "tip": "Če ima soigralec drugo varovalko, mora z vami skozi zelena vrata. Prihod do podzemne železnice pomeni napačen vhod.",
+  "tip": "The player carrying the second fuse must come through the green door. If you reach the rail station, you took the wrong tunnel.",
   "rad": [
-   "11 %",
-   "Za obisk vseh običajnih con do 10 rad/s."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "airfield",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/airfield"
+  ],
+  "route": [
+   "Office garage",
+   "Tunnel entrance",
+   "Green → fuse",
+   "Blue room"
   ]
  },
  {
   "id": "arctic-research-base",
   "title": "Arctic Research Base",
-  "group": "Modre uganke",
+  "group": "Blue puzzles",
   "level": 4,
-  "req": "Modra kartica • topla oblačila, zaščita pred sevanjem, hrana in zdravljenje",
-  "danger": "Približno 10 znanstvenikov. Mraz in sevanje do 10 rad/s se seštevata.",
-  "gain": "Rdeča kartica in 2 strani • ločena garaža z motornimi sanmi",
+  "req": "Blue Keycard • Warm clothes, radiation protection, food and healing supplies",
+  "danger": "About 10 scientists. Cold and radiation of up to 10 rad/s can affect you together.",
+  "gain": "Red Keycard, 2 Blueprint Pages and a separate snowmobile garage",
   "steps": [
    [
-    "Pridi suh in preveri temperaturo, še preden vstopiš v naselje. Dogovorite se, v kateri smeri je pot nazaj na toplo.",
+    "Arrive dry. Check your temperature and agree on a route back to warmth before entering the compound.",
+    [
+     [
+      "f0_0",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/arctic-update",
+      "Arctic Research Base • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Look for two blue doors. The snowmobile garage has a wide exit. Find the office for the progression rewards.",
     []
    ],
    [
-    "Med stavbami poišči dve vrsti modrih vrat. Garažo za sani prepoznaš po širokem izvozu. Za napredovanje išči pisarno.",
-    []
+    "Swipe blue at the research building. Search the desk for the Red Keycard and check the pages and four crates.",
+    [
+     [
+      "f0_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/arctic-update",
+      "Arctic Research Base • Area reference"
+     ]
+    ]
    ],
    [
-    "Na vratih raziskovalne stavbe uporabi modro kartico neposredno. V prostoru preveri mizo, strani in štiri zaboje.",
-    []
-   ],
-   [
-    "Če ima kartica še dovolj vzdržljivosti, jo lahko uporabiš še pri garaži za sani. Pred vrnitvijo preveri gorivo in mraz.",
-    []
+    "If your card has enough durability, use it at the garage for the snowmobile. Check fuel and temperature before leaving.",
+    [
+     [
+      "f0_7",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/arctic-update",
+      "Arctic Research Base • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Če ste odprli samo garažo, še niste prevzeli rdeče kartice. Za običajni modri sobi ne potrebujete varovalke.",
+  "tip": "The Red Keycard is in the office. Neither standard blue room needs an Electric Fuse.",
   "rad": [
-   "11 %",
-   "Za območja do 10 rad/s. V Arcticu poskrbi še za toploto."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "arctic-research-base",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/arctic-research-base"
+  ],
+  "route": [
+   "Compound edge",
+   "Office & garage",
+   "Blue office",
+   "Snowmobile"
   ]
  },
  {
   "id": "launch-site",
   "title": "Launch Site",
-  "group": "Rdeče uganke",
+  "group": "Red puzzles",
   "level": 5,
-  "req": "Zelena + rdeča + 2 Electric Fuse • hazmat, voda, zdravljenje, sredstva proti sevanju",
-  "danger": "Bradley na cestah, okoli 8 znanstvenikov v uganki. Sevanje lahko preseže zaščito hazmata.",
-  "gain": "2 knjigi, elitni zaboji in streha glavne stavbe",
+  "req": "Green and Red Keycards + 2 Electric Fuses • Hazmat Suit, water, healing and Anti-Radiation Pills",
+  "danger": "Bradley on the roads, about 8 scientists inside the puzzle. Radiation can exceed suit protection.",
+  "gain": "2 Blueprint Books, Elite Crates and access to the main roof",
   "steps": [
    [
-    "Pri treh visokih silosih poišči majhno stavbo z zelenimi vrati. Uporabi zeleno kartico, vstavi prvo varovalko in vključi stikalo.",
+    "Find the small green-door building beside the three silos. Swipe green, insert the first fuse and flip the switch.",
     [
      [
       "2_28",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Zelena vrata pri silosih"
+      "Green door by the silos"
      ],
      [
       "2_29",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Prva varovalka"
+      "First fuse"
      ]
     ]
    ],
    [
-    "Prečkaj kompleks do druge napajalne stavbe. Na oddaljeni strani pri dveh modrih zabojnikih vstopi in vključi drugo omarico z varovalko.",
+    "Cross to the second power building. Enter on the far side near two blue containers, insert the other fuse and turn on the switch.",
     [
      [
       "2_30",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Druga stavba"
+      "Second power building"
      ],
      [
       "2_31",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Druga varovalka"
+      "Second fuse"
      ]
     ]
    ],
    [
-    "Pojdi do velike montažne stavbe in uporabi rdeč čitalnik na desni strani. Skupaj sledite notranjim stopniščem in povezavam do višjih etaž.",
+    "Go to the large assembly building. Swipe red on the right and follow the inside stairways and connections to the upper floors.",
     [
      [
       "2_32",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Rdeči vhod"
+      "Red entrance"
      ]
     ]
    ],
    [
-    "Preglej zgornje prostore in streho. Pred vrnitvijo poišči notranje stikalo za izhod. Spremljaj prejeto dozo, tudi ko nosiš hazmat.",
+    "Search the upper rooms and roof. Find the inside exit switch before leaving. Watch your dose even in a Hazmat Suit.",
     [
      [
       "2_33",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Notranje stikalo"
+      "Inside exit switch"
      ]
     ]
    ]
   ],
-  "tip": "Na začetku wipa je lahko prehod dodatno zaprt. Če sevanje narašča hitreje, kot ga obvladate, se vrnite. Stranska uganka s ploščadmi je ločena.",
+  "tip": "A blocker may still be in place early in the wipe. Leave if your dose keeps rising. The platform puzzle is separate.",
   "rad": [
-   "50 %",
-   "Hazmat. Pri 51 rad/s še vedno prejemaš 1 rad/s. Umakni se."
+   "50%",
+   "Wear a Hazmat Suit. At 51 rad/s you still take 1 rad/s. Leave the hotspot."
   ],
   "pic": [
    "launch-site",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/launch-site"
+  ],
+  "route": [
+   "Three silos",
+   "Blue containers",
+   "Red entrance",
+   "Roof & exit"
   ]
  },
  {
   "id": "military-tunnels",
   "title": "Military Tunnels",
-  "group": "Rdeče uganke",
+  "group": "Red puzzles",
   "level": 5,
-  "req": "Zelena + modra + rdeča + 1 Electric Fuse • svetilka, zaščita 26 %, zdravljenje",
-  "danger": "Več deset znanstvenikov vzdolž celotnega kompleksa. Temni razcepi, dva časovnika.",
-  "gain": "2 knjigi, elitni zaboji in dizel",
+  "req": "Green, Blue and Red Keycards + 1 Electric Fuse • Light, 26% radiation protection and healing",
+  "danger": "Dozens of scientists across the complex. Dark junctions and two timers.",
+  "gain": "2 Blueprint Books, Elite Crates and Diesel Fuel",
   "steps": [
    [
-    "Pri glavnem vhodu izberi desna vrata in sledi oznaki Armory. V hodniku v prvi sobi desno vstavi varovalko in sproži časovnik.",
+    "Take the right door at the main entrance. Follow the Armory sign. In the first room on the right, insert the fuse and start the timer.",
     [
      [
       "2_4",
@@ -1071,18 +1311,18 @@ const data = [
       "2_5",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Prvi timer"
+      "First timer"
      ]
     ]
    ],
    [
-    "Vrni se v tunel, ki zavije desno. Skozi odprtino v levi ograji pojdi levo in čez tire do zelenih vrat Storage.",
+    "Return to the tunnel as it bends right. Go through the gap in the fence on the left, turn left and cross the tracks to the green Storage door.",
     [
      [
       "2_7",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Odprtina v ograji"
+      "Fence opening"
      ],
      [
       "2_8",
@@ -1093,1102 +1333,1598 @@ const data = [
     ]
    ],
    [
-    "V Storage desno preklopi Laboratory. Vrni se levo proti sredinskemu vagonu. Od vagona nadaljuj desno do modrih vrat Laboratory.",
+    "Swipe green and flip the Laboratory switch on the right. Head left towards the center railcar, then right towards the blue Laboratory door.",
     [
      [
       "2_9",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Laboratory"
+      "Laboratory switch"
      ],
      [
       "2_13",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Modra vrata"
+      "Blue door"
      ]
     ]
    ],
    [
-    "Za modrimi vrati naj ekipa počaka skupaj. Aktiviraj kratki timer in takoj uporabi rdečo kartico. Po pregledu laboratorija poišči stranski izhod na levi.",
+    "Gather behind the blue door. Activate the short timer and swipe red immediately. Check the lab and use the side exit on the left.",
     [
      [
       "2_14",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Kratki timer"
+      "Short timer"
      ],
      [
       "2_16",
       "Rustafied",
       "https://www.rustafied.com/monument-puzzles-advanced-red-solutions",
-      "Stranski izhod"
+      "Side exit"
      ]
     ]
    ]
   ],
-  "tip": "Če so modra vrata mrtva, preveri stikalo Laboratory v zelenem skladišču. Če so mrtva samo rdeča, ponovno sproži drugi timer.",
+  "tip": "If blue is offline, recheck the Laboratory switch in Storage. If only red is offline, restart the second timer.",
   "rad": [
-   "26 %",
-   "Za močnejše dele do 25 rad/s. Zunaj je sevanje lahko nižje."
+   "26%",
+   "For stronger zones up to 25 rad/s. Exposure varies by room."
   ],
   "pic": [
    "military-tunnels",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/military-tunnels"
+  ],
+  "route": [
+   "Armory",
+   "Fence → Storage",
+   "Railcar → lab",
+   "Red → exit"
   ]
  },
  {
   "id": "missile-silo",
   "title": "Missile Silo",
-  "group": "Rdeče uganke",
+  "group": "Red puzzles",
   "level": 5,
-  "req": "Rdeča kartica • svetilka, hazmat, voda, zdravljenje in prostor za dolg obisk",
-  "danger": "Približno 4 znanstveniki zunaj in 23 v notranjosti. Visoko sevanje in enosmerni spust.",
-  "gain": "2 knjigi, elitni zaboji in dizel",
+  "req": "Red Keycard • Light, Hazmat Suit, water, healing and spare inventory space",
+  "danger": "About 4 scientists outside and 23 inside. Severe radiation and a one-way descent.",
+  "gain": "2 Blueprint Books, Elite Crates and Diesel Fuel",
   "steps": [
    [
-    "Poišči betonsko stavbo ob visokem komunikacijskem stolpu. Pred vklopom naj vsi vedo, kje je sredinski pokrov silosa.",
+    "Find the concrete building beside the tall communications tower. Locate the central silo hatch before activating it.",
+    [
+     [
+      "f3_0",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/r-u-s-t",
+      "Missile Silo • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Swipe red and press the button. Step onto the inner platforms while the hatch is open. Stay clear of the closing doors.",
     []
    ],
    [
-    "Uporabi rdečo kartico in pritisni gumb. Ko se pokrov odpre, stopi na notranje ploščadi. Ne ostani na robu zapirajočih se vrat.",
-    []
+    "Descend using stairs and elevators. Search the offices and lobbies on each floor. Remember which side has the return elevator.",
+    [
+     [
+      "f3_7",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/r-u-s-t",
+      "Missile Silo • Area reference"
+     ]
+    ]
    ],
    [
-    "Po stopnicah in dvigalih se pomikaj navzdol. Pregleduj pisarne in avle po etažah. Zabeleži, na kateri strani je povratno dvigalo.",
-    []
-   ],
-   [
-    "Za povratek sledi izhodnim oznakam do varnostne točke z zasloni. Preveri izhoda, nato z rdečim gumbom odpri izhodna vrata.",
-    []
+    "Follow the exit signs to the security checkpoint with monitors. Check the two exits and press the red button to leave.",
+    [
+     [
+      "f3_8",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/r-u-s-t",
+      "Missile Silo • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Vstopni pokrov ni pot nazaj. Če kdo ostane zunaj, naj počaka pri dogovorjenem izhodu. Stari vodiči z modro kartico so zastareli.",
+  "tip": "The entry hatch is one-way. If someone stays outside, meet at the agreed exit. Older Blue Keycard instructions are outdated.",
   "rad": [
-   "50 %",
-   "Pri 80 rad/s tudi v hazmatu prejemaš 30 rad/s. Takoj ven!"
+   "50%",
+   "At 80 rad/s even a Hazmat Suit lets through 30 rad/s. Leave immediately."
   ],
   "pic": [
    "missile-silo",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/missile-silo"
+  ],
+  "route": [
+   "Tower building",
+   "Silo hatch",
+   "Lower floors",
+   "Exit checkpoint"
   ]
  },
  {
   "id": "oil-rig",
-  "title": "Oil Rig • mala",
-  "group": "Morje in dogodki",
+  "title": "Small Oil Rig",
+  "group": "Offshore & events",
   "level": 5,
-  "req": "Rdeča za glavni prostor • zelena in modra za dodatne sobe, čoln z gorivom in zdravljenje",
-  "danger": "Približno 15 znanstvenikov in še 6 težkih ob dogodku. Prihod drugih ekip po morju.",
-  "gain": "Zaklenjeni zaboj, knjigi, dodatne sobe",
+  "req": "Red Keycard for the main room • Green and blue for side rooms, a fueled boat and healing supplies",
+  "danger": "About 15 scientists plus 6 Heavy Scientists during the event. Other crews can arrive by sea.",
+  "gain": "Locked Crate, Blueprint Books and side rooms",
   "steps": [
    [
-    "Na zemljevidu preveri ikono zaklenjenega zaboja. Čoln z dovolj goriva za povratek pusti ob dostopni lestvi in si zapomni stran platforme.",
+    "Check the map for the Locked Crate icon. Leave the boat near an access ladder and remember which side you used.",
+    [
+     [
+      "f26_8",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/waves-of-change",
+      "Small Oil Rig • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Work up the stairs one deck at a time. Check green and blue side rooms. Keep the Red Keycard for the main objective.",
     []
    ],
    [
-    "Po stopnicah obišči etaže od spodaj navzgor. Preglej stranske prostore z zelenim in modrim čitalnikom. Za glavni cilj prihrani rdečo kartico.",
+    "Open the red room near the top. Check that everyone is ready before starting the laptop. Expect additional scientists.",
     []
    ],
    [
-    "Na vrhnjem delu odpri rdečo sobo. Preden na prenosniku sprožiš odklepanje, preveri stanje vseh štirih. Ob dogodku pridejo dodatni NPC-ji.",
-    []
-   ],
-   [
-    "Preveri odštevanje na zaboju. Po odprtju razdeli vsebino, poišči označeno pot navzdol in preveri, ali je čoln še tam.",
+    "Watch the crate countdown. Once open, split the loot and follow the deck markings down to your boat.",
     []
    ]
   ],
-  "tip": "Prazna platforma brez ikone je lahko že obiskana. Če čakate na ponovni pojav, jo zapustite. Recyclerja ni.",
+  "tip": "An empty rig with no icon may have been looted. Leave the area to let it reset. There is no Recycler.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "oil-rig",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/oil-rig"
+  ],
+  "route": [
+   "Dock ladder",
+   "Side rooms",
+   "Red room",
+   "Crate → boat"
   ]
  },
  {
   "id": "large-oil-rig",
   "title": "Large Oil Rig",
-  "group": "Morje in dogodki",
+  "group": "Offshore & events",
   "level": 5,
-  "req": "Rdeča za glavni cilj • vse tri barve in varovalka za stranske sobe, prevoz in gorivo",
-  "danger": "Okoli 27 običajnih in do 12 težkih znanstvenikov v dogodku. Veliko povezanih etaž.",
-  "gain": "Zaklenjen zaboj, knjigi, elitni zaboji, raziskovalna miza",
+  "req": "Red Keycard • All three colors and a fuse for side rooms, transport and fuel",
+  "danger": "About 27 regular and up to 12 Heavy Scientists during the event. Several connected decks.",
+  "gain": "Locked Crate, Blueprint Books, Elite Crates and Research Table",
   "steps": [
    [
-    "Pred vkrcanjem preveri ikono zaboja in izberite isti dostop. Vsi naj poznajo lokacijo čolna in številko trenutne etaže.",
+    "Check the crate icon before boarding. Use the same access point and make sure everyone knows where the boat is.",
+    [
+     [
+      "f26_10",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/waves-of-change",
+      "Large Oil Rig • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Follow the deck numbers. Look for side rooms with an Electric Fuse or green and blue readers along the route up.",
     []
    ],
    [
-    "Sledi oznakam nivojev. Stranske sobe z navadno varovalko ter zelenim in modrim čitalnikom obravnavaj ločeno od poti na vrh.",
+    "Find the red reader on the upper decks. Gather before opening the main room and starting the crate timer. Expect reinforcements.",
     []
    ],
    [
-    "Na zgornjih nivojih poišči rdeči čitalnik. Odpiranje glavnega prostora in odklepanje zaboja začni šele, ko so vsi zbrani. Pričakuj prihod dodatnih NPC-jev.",
-    []
-   ],
-   [
-    "Po izteku časa izprazni zaboj. Pri spustu sledi oznakam do pristana. Uporabi raziskovalno mizo, če imate primeren predmet in scrap.",
+    "Empty the crate when the timer ends. Follow signs down to the dock. Use the Research Table if you brought scrap and a suitable item.",
     []
    ]
   ],
-  "tip": "Ko deluje elektrarna, dodatno stikalo omogoča črpanje nafte proti The Dome. To ni pogoj za dostop do zaboja.",
+  "tip": "When Power Plant is running, a separate switch can pump oil towards The Dome. It is optional for the crate.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "large-oil-rig",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/large-oil-rig"
+  ],
+  "route": [
+   "Boarding point",
+   "Numbered decks",
+   "Red reader",
+   "Crate → dock"
   ]
  },
  {
   "id": "underwater-lab",
   "title": "Underwater Labs",
-  "group": "Morje in dogodki",
+  "group": "Offshore & events",
   "level": 5,
-  "req": "Vse tri barve, vsaj 2 varovalki, potapljaška oprema in zaloga zraka za vrnitev",
-  "danger": "Znanstveniki v tesnih hodnikih, mraz in nevarnost izgube orientacije pod vodo.",
-  "gain": "Modre sobe dajejo strani, rdeče knjige in elitne zaboje",
+  "req": "All three keycards, at least 2 Electric Fuses, diving gear and air for the return swim",
+  "danger": "Scientists in narrow hallways, cold water and a changing layout.",
+  "gain": "Blue rooms contain pages. Red rooms offer books and Elite Crates.",
   "steps": [
    [
-    "Nad oznako laboratorija preveri zrak. Poišči odprtino bazena na spodnji strani objekta. Skozi moonpool priplavaj na suho in preveri notranji zemljevid.",
+    "Check your air above the map marker. Find an opening underneath the structure. Surface through a moonpool and open the indoor map.",
     [
      [
       "f12_0",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/going-deep",
-      "Zunanjost laboratorija"
+      "Lab exterior"
      ],
      [
       "f12_2",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/going-deep",
-      "Vstop skozi moonpool"
+      "Moonpool access"
      ]
     ]
    ],
    [
-    "Zapomni si etažo vstopa. Pred vstavljanjem varovalk najdi sobe, primerjaj barve čitalnikov in sledi kablom do pripadajočih omaric.",
+    "Remember the entry floor. Locate rooms and check reader colors before using fuses. Follow cables to the matching boxes.",
     [
      [
       "f12_3",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/going-deep",
-      "Notranji hodniki"
+      "Inner corridors"
      ]
     ]
    ],
    [
-    "Za modre sobe preveri še zeleni predprostor. Nekateri rdeči prostori zahtevajo tudi moder dostop. Varovalke vstavljaj šele, ko so vrata najdena.",
+    "Check for a green antechamber before blue rooms. Some red rooms also require blue access. Insert fuses once you know where the doors are.",
     [
      [
       "f12_4",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/going-deep",
-      "Orientacija po prostorih"
+      "Interior landmarks"
      ]
     ]
    ],
    [
-    "Na povratku sledi zemljevidu do istega bazena. Pred skokom v vodo ponovno nadeni jeklenko in plavuti ter preveri preostali čas.",
-    []
+    "Use the map to return to the same pool. Equip your tank and fins again and check your remaining air before diving.",
+    [
+     [
+      "f12_2",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/going-deep",
+      "Underwater Labs • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Tloris se generira za vsako mapo. Če nimaš dovolj zraka za vrnitev, izpusti naslednji prostor. V laboratoriju ni recyclerja.",
+  "tip": "Each map generates a different layout. Skip the next room if air is low. There is no Recycler in the lab.",
   "rad": [
-   "50 %",
-   "Hazmat. Pri 51 rad/s še vedno prejemaš 1 rad/s. Umakni se."
+   "50%",
+   "Wear a Hazmat Suit. At 51 rad/s you still take 1 rad/s. Leave the hotspot."
   ],
   "pic": [
    "underwater-lab",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/underwater-lab"
+  ],
+  "route": [
+   "Moonpool",
+   "Entry floor",
+   "Card rooms",
+   "Return pool"
   ]
  },
  {
   "id": "cargo-ship",
   "title": "Cargo Ship",
-  "group": "Morje in dogodki",
+  "group": "Offshore & events",
   "level": 5,
-  "req": "Brez kartic • čoln z rezervo goriva ali dostop ob pristanku v Harborju",
-  "danger": "Ladijski znanstveniki, druge ekipe in sevanje ob koncu dogodka.",
-  "gain": "Več zaklenjenih zabojev, komponente in možnost knjig",
+  "req": "No keycard • Boat with spare fuel or access when the ship docks at Harbor",
+  "danger": "Cargo Ship Scientists, other teams and radiation at the end of the event.",
+  "gain": "Several Locked Crates, components and potential Blueprint Books",
   "steps": [
    [
-    "Na zemljevidu preveri smer potovanja ladje in naslednje pristanišče. Ob prihodu v Harbor se potniki lahko zamenjajo. Na sliki je pristanišče.",
+    "Check the direction of travel and next port on the map. Players can board and leave at Harbor.",
+    [
+     [
+      "f26_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/waves-of-change",
+      "Cargo Ship • Area reference"
+     ]
+    ]
+   ],
+   [
+    "From a boat, find a side ladder and board one at a time. Check the bridge, deck and stairs below.",
     []
    ],
    [
-    "Če se približaš s čolnom, poišči bočno lestev in vstopite zaporedoma. Preveri mostiček, palubo ter stopnice v notranjost.",
+    "Look for Locked Crates on different levels. Each laptop starts its own countdown. Compare it with the event warnings.",
     []
    ],
    [
-    "Poišči zaklenjene zaboje na različnih ravneh. Vsak prenosnik sproži lasten odštevalnik. Primerjaj čas do odprtja z opozorili dogodka.",
-    []
-   ],
-   [
-    "Pred odhodom ladje preveri, ali je še na voljo čoln na krmi. Če narašča sevanje, zapusti ladjo in se vrni na obalo.",
+    "Check for a boat at the stern before departure. If radiation starts building, leave the ship and head for shore.",
     []
    ]
   ],
-  "tip": "Ne računaj, da je čoln na krmi vedno na voljo. Pred prihodom določite rezervni način vrnitve.",
+  "tip": "The stern boat may already be gone. Plan a backup before boarding.",
   "rad": [
-   "0 %",
-   "Med dogodkom. Ob končnem sevanju takoj zapusti ladjo."
+   "0%",
+   "During the event only. Leave when the end-of-event radiation starts."
   ],
   "pic": [
    "f26_0",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/waves-of-change"
+  ],
+  "route": [
+   "Harbor",
+   "Boarding ladder",
+   "Crate decks",
+   "Stern"
   ]
  },
  {
   "id": "ghost-ship",
   "title": "Deep Sea • Ghost Ship",
-  "group": "Morje in dogodki",
+  "group": "Offshore & events",
   "level": 5,
-  "req": "Čoln za odprto morje, gorivo in dovolj časa za povratek • brez običajne kartične poti",
-  "danger": "Znanstveniki na krovu in patrulje na morju. Območje je časovno omejeno.",
-  "gain": "Ladijski zaboji in občasno zaklenjen zaboj",
+  "req": "Seaworthy boat, fuel and time for the return trip • No standard keycard route",
+  "danger": "Scientists aboard and patrols at sea. Deep Sea is time-limited.",
+  "gain": "Shipboard crates and sometimes a Locked Crate",
   "steps": [
    [
-    "Preveri, ali je Deep Sea odprt na vašem strežniku. Na zemljevidu poišči prehod, označi vrnitev in izračunaj rezervo za pot.",
+    "Confirm Deep Sea is open. Find the crossing on the map, mark the return route and set aside fuel.",
     []
    ],
    [
-    "Poišči mirujočo ladjo. Z morja preveri dostop na krov in mesto, kjer boste po obisku našli svojo ladjo.",
-    []
+    "Look for a stationary ship. Identify a boarding point and agree where to find your boat afterwards.",
+    [
+     [
+      "f6_23",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Ghost Ship • Area reference"
+     ]
+    ]
    ],
    [
-    "Preglej palubo, notranje prehode in zgornje prostore. Le nekatere ladje imajo prenosnik z odštevanjem.",
-    []
+    "Check the deck, inside passages and upper rooms. Only some ships have a timed crate.",
+    [
+     [
+      "f6_24",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Ghost Ship • Area reference"
+     ]
+    ]
    ],
    [
-    "Če preostali čas dopušča odklepanje in vrnitev, sproži dogodek. Pred iztekom okna se s posadko vrni skozi prehod.",
-    []
+    "Start the timer only if you can finish and return before closing. Take the whole crew back through the crossing.",
+    [
+     [
+      "f6_25",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Ghost Ship • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Ghost Ship miruje v globokem morju. Cargo Ship na glavni mapi ima lastno pot in drugačen konec dogodka.",
+  "tip": "Ghost Ships stay in Deep Sea. Cargo Ship follows a route on the main map.",
   "rad": [
-   "0 %",
-   "Med obiskom. Pred zaprtjem Deep Sea se vrni na glavno mapo."
+   "0%",
+   "During the event only. Return before Deep Sea closes."
   ],
   "pic": [
    "f6_22",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/naval"
+  ],
+  "route": [
+   "Sea crossing",
+   "Stationary hull",
+   "Upper rooms",
+   "Return crossing"
   ]
  },
  {
   "id": "floating-city",
   "title": "Deep Sea • Floating City",
-  "group": "Morje in dogodki",
+  "group": "Offshore & events",
   "level": 1,
-  "req": "Dostop do Deep Sea • prevoz, zaloga za vračanje in scrap za nakupe",
-  "danger": "Varno območje z lastnimi pravili. Nevarnost predstavljata plovba in zamujen povratek.",
-  "gain": "Trgovanje, oskrba in srečanje skupine",
+  "req": "Deep Sea access • Transport, return supplies and scrap",
+  "danger": "Safe zone with local rules. Watch the closing time and your route back.",
+  "gain": "Trading, supplies and a meeting point",
   "steps": [
    [
-    "V globokem morju poišči veliko povezano plavajoče naselje. Pred privezom zabeleži preostali čas dogodka.",
-    []
+    "Find the connected floating settlement in Deep Sea. Check the remaining event time before docking.",
+    [
+     [
+      "f6_26",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Floating City • Area reference"
+     ]
+    ]
    ],
    [
-    "Pri vplutju preveri oznako varnega območja. Zapomni si pomol in obliko lastnega plovila.",
-    []
+    "Confirm the safe zone indicator. Remember your dock and what your boat looks like.",
+    [
+     [
+      "f6_27",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Floating City • Area reference"
+     ]
+    ]
    ],
    [
-    "Na karti mesta preveri ponudnike in stroške. Najprej uredi zalogo hrane ter vse potrebno za plovbo domov.",
-    []
+    "Check vendors and prices on the city map. Prioritize food and supplies for the trip home.",
+    [
+     [
+      "f6_29",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Floating City • Area reference"
+     ]
+    ]
    ],
    [
-    "Pred odhodom preštej posadko, preveri gorivo in izberi prehod na glavno mapo.",
-    []
+    "Count the crew, check fuel and pick the crossing back to the main map.",
+    [
+     [
+      "f6_31",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Floating City • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Obisk mesta ne podaljša časa v globokem morju. Pri načrtovanju upoštevaj tudi vrnitev s pomola.",
+  "tip": "Visiting the city does not extend the event. Allow time to get back to the dock.",
   "rad": [
-   "0 %",
-   "Med obiskom. Pred zaprtjem Deep Sea se vrni na glavno mapo."
+   "0%",
+   "During the event only. Return before Deep Sea closes."
   ],
   "pic": [
    "f6_26",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/naval"
+  ],
+  "route": [
+   "Floating city",
+   "Dock",
+   "Vendors",
+   "Home crossing"
   ]
  },
  {
   "id": "tropical-islands",
-  "title": "Deep Sea • tropski otoki",
-  "group": "Morje in dogodki",
+  "title": "Deep Sea • Tropical Islands",
+  "group": "Offshore & events",
   "level": 3,
-  "req": "Plovilo, gorivo, prostor za nabiranje in časovna rezerva",
-  "danger": "Živali, druge posadke in morebitne morske patrulje. Otoki niso varno mesto.",
-  "gain": "Surovine, tropska hrana in obalni predmeti",
+  "req": "Boat, fuel, gathering space and a time buffer",
+  "danger": "Wildlife, other crews and possible sea patrols. Islands are outside safe zones.",
+  "gain": "Resources, tropical food and beach loot",
   "steps": [
    [
-    "Označi mesto pristanka na zemljevidu. Pri več podobnih otočkih naj vsi uporabljajo isto oznako.",
-    []
+    "Mark your landing spot. Use a shared marker when several nearby islands look alike.",
+    [
+     [
+      "f6_33",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Tropical Islands • Area reference"
+     ]
+    ]
    ],
    [
-    "Najprej prehodi plažo in poišči dostop med palmami. Poberi dosegljivo hrano in preglej objekte, če so prisotni.",
-    []
+    "Walk the beach first. Find a path between the palms, collect food and check any structures.",
+    [
+     [
+      "f6_34",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Tropical Islands • Area reference"
+     ]
+    ]
    ],
    [
-    "Po kratkem krogu skozi notranjost se vrni na obalo. Na otokih se razporeditev spreminja in ni univerzalne kartične sobe.",
-    []
+    "Make a short inland loop and return to the coast. Layouts vary and there is no universal card room.",
+    [
+     [
+      "f6_36",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/naval",
+      "Deep Sea • Tropical Islands • Area reference"
+     ]
+    ]
    ],
    [
-    "Ko dosežete dogovorjeno časovno mejo, se vrnite do plovila. Pred izplutjem preverite, ali je vsak spet na krovu.",
+    "Return to your boat at the agreed time. Check that everyone is aboard before leaving.",
     []
    ]
   ],
-  "tip": "Tropski otočki sodijo v Deep Sea. Jungle Ziggurat je na glavni mapi.",
+  "tip": "These islands are in Deep Sea. Jungle Ziggurat is on the main map.",
   "rad": [
-   "0 %",
-   "Med obiskom. Pred zaprtjem Deep Sea se vrni na glavno mapo."
+   "0%",
+   "During the event only. Return before Deep Sea closes."
   ],
   "pic": [
    "f6_33",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/naval"
+  ],
+  "route": [
+   "Landing spot",
+   "Beach",
+   "Island interior",
+   "Boat"
   ]
  },
  {
   "id": "giant-excavator-pit",
   "title": "Giant Excavator Pit",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 4,
-  "req": "Diesel Fuel • zaščita pred sevanjem in veliko prostora za surovine",
-  "danger": "Približno 18 znanstvenikov. Delovanje je slišno daleč in privabi druge ekipe.",
-  "gain": "En dizel • 10.000 kamna ali 5.000 metal frags ali 2.000 žveplove rude ali 100 HQM rude",
+  "req": "Diesel Fuel • Plenty of inventory space",
+  "danger": "About 18 scientists. The machine is loud and draws visitors.",
+  "gain": "Per diesel, choose 10,000 Stones, 5,000 Metal Fragments, 2,000 Sulfur Ore or 100 HQM Ore",
   "steps": [
    [
-    "Pred začetkom poišči oba izhoda transportnih trakov. Dva igralca naj si razdelita pobiranje, tretji naj poišče strojnico in četrti kabino.",
+    "Locate both conveyor outputs. Assign one player to each, one to the engine room and one to the control cabin.",
     []
    ],
    [
-    "Na osrednjem delu stroja v rezervoar dodaj za začetek en dizel. V strojnici vklopi motor.",
+    "Add one Diesel Fuel to the central tank for a trial run. Start the engine in the engine room.",
     []
    ],
    [
-    "V upravljalni kabini izberi želeno surovino. Preveri gibanje trakov in prvi material na izhodih. En dizel traja približno dve minuti.",
+    "Choose the resource in the control cabin. Check that the belts move and material reaches the outputs. One diesel runs for about two minutes.",
     []
    ],
    [
-    "Pobiraj na obeh koncih. Ko motor ugasne, počakaj, da se trakovi izpraznijo. Pred novim ciklom odnesite polne zaloge.",
+    "Collect at both ends. Let the belts empty after shutdown and bank a full load before repeating.",
     []
    ]
   ],
-  "tip": "Če je en izhod prazen, preveri tudi drugega. Ne zamenjaj izbire surovine z ločeno konzolo za dogodek.",
+  "tip": "If one output is empty, check the other. The event terminal is separate from the resource selector.",
   "rad": [
-   "11 %",
-   "Za obisk vseh običajnih con do 10 rad/s."
+   "11%",
+   "Covers regular zones up to 10 rad/s."
   ],
   "pic": [
    "giant-excavator-pit",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/giant-excavator-pit"
+  ],
+  "route": [
+   "Belt outputs",
+   "Engine room",
+   "Control cabin",
+   "Both outputs"
   ]
  },
  {
   "id": "pump-jack",
   "title": "Pump Jack",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 2,
-  "req": "Diesel Fuel • za nadaljnjo predelavo surove nafte še les in Small Oil Refinery",
-  "danger": "Črpalka nima svojih stražarjev. Veljajo nevarnosti Train Yarda, elektrarne ali čistilne naprave.",
-  "gain": "Crude Oil in Low Grade Fuel",
+  "req": "Diesel Fuel • Wood and a Small Oil Refinery to process crude",
+  "danger": "No dedicated guards. Local hazards depend on Train Yard, Power Plant or Water Treatment.",
+  "gain": "Crude Oil and Low Grade Fuel",
   "steps": [
    [
-    "Po lestvi se povzpni na dvignjeno ploščad do modrega soda ob motorju.",
+    "Climb the ladder to the raised platform. Look for the blue barrel next to the motor.",
     []
    ],
    [
-    "Odpri posodo za gorivo in vstavi Diesel Fuel. Če vidiš prostor za izdelke, si pri napačnem sodu.",
+    "Open the fuel container and add Diesel Fuel. If you see finished products, find the other barrel.",
     []
    ],
    [
-    "Obrni se k motorju ob modrem sodu in z E izberi zagon. Preveri, ali se je velika ročica začela premikati.",
+    "Face the motor beside the blue barrel and press E to start it. Watch the large arm for movement.",
     []
    ],
    [
-    "Pri ločenem zbiralniku poberi oba izdelka. V mali rafineriji vloži les in surovo nafto, zaženi predelavo in poberi gorivo.",
+    "Collect both products from the separate output. Put wood and Crude Oil in a Small Oil Refinery, start it and collect the fuel.",
     []
    ]
   ],
-  "tip": "Če se ne zažene, preveri vrsto goriva in pravi motor. Low Grade Fuel je izdelek te črpalke.",
+  "tip": "If the pump is idle, check the fuel and motor. Low Grade Fuel is an output here.",
   "rad": [
-   "26–50 %",
-   "Train Yard in Water Treatment 26 %, Power Plant do 50 %."
+   "26–50%",
+   "Train Yard and Water Treatment 26%, Power Plant up to 50%."
   ],
   "pic": [
    "pump",
-   "Posnetek ekipe",
+   "Team screenshot",
    null
+  ],
+  "route": [
+   "Upper platform",
+   "Blue barrel",
+   "Motor",
+   "Oil output"
   ]
  },
  {
   "id": "stone-quarry",
   "title": "Stone Quarry",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 2,
-  "req": "Diesel Fuel • več prostih mest za kamen in kovinsko rudo",
-  "danger": "Brez lastne stalne posadke. Glasen stroj in javno dostopen zbiralnik.",
-  "gain": "Kamen za gradnjo in kovinska ruda za taljenje",
+  "req": "Diesel Fuel • Space for stone and metal ore",
+  "danger": "No resident crew. Loud machinery and a public output bin.",
+  "gain": "Stones for building and Metal Ore for smelting",
   "steps": [
    [
-    "Na mapi preveri ime Stone Quarry. Pri dnu poišči vhodni sod za dizel in ločen izhod pod transportnim trakom.",
+    "Confirm the Stone Quarry label. Locate the fuel barrel and the separate output below the conveyor.",
     []
    ],
    [
-    "V sod vloži en dizel. Po lestvi se povzpni do motorja in z E vključi stroj.",
+    "Add one diesel to the barrel. Climb the ladder and use E on the motor.",
     []
    ],
    [
-    "Na dnu odpri izhod in preveri obe surovini. Če se zaloga veča, razporedi kamen med igralce z dovolj prostora.",
+    "Open the lower output and check both resources. Divide the stone between players with room.",
     []
    ],
    [
-    "Po koncu poberi še zadnje kose rude. Kamen lahko porabite takoj, kovinsko rudo pa doma prestavite v peč.",
+    "Collect the remaining ore at shutdown. Use the stone immediately and put the ore in a Furnace at home.",
     []
    ]
   ],
-  "tip": "Za prvo večjo nadgradnjo baze je uporaben dvojni izplen. Kamnolom ni isto kot manjši Mining Outpost.",
+  "tip": "The dual output is useful for your first base upgrade. Mining Outpost is a different location.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "stone-quarry",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/stone-quarry"
+  ],
+  "route": [
+   "Intake barrel",
+   "Top motor",
+   "Output bin",
+   "Furnace"
   ]
  },
  {
   "id": "sulfur-quarry",
   "title": "Sulfur Quarry",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 2,
-  "req": "Diesel Fuel • proste reže za žveplovo rudo",
-  "danger": "Brez stalnih znanstvenikov samega kamnoloma. Drugi igralci lahko odprejo izhod.",
-  "gain": "Žveplova ruda",
+  "req": "Diesel Fuel • Space for Sulfur Ore",
+  "danger": "No resident scientists. Other players can access the output.",
+  "gain": "Sulfur Ore",
   "steps": [
    [
-    "Preveri napis na mapi. Vsi trije kamnolomi so si podobni in vrste surovine ni mogoče preklopiti.",
+    "Confirm the map label. All three quarries look similar and their output is fixed.",
     []
    ],
    [
-    "V spodnji rezervoar vstavi dizel, povzpni se po lestvi do motorja in izberi zagon.",
+    "Insert diesel in the lower fuel tank, climb to the motor and start it.",
     []
    ],
    [
-    "Pri izhodu pod trakom preveri, da se nabira Sulfur Ore. Ob daljšem obisku prazni izhod sproti.",
+    "Check for Sulfur Ore below the conveyor. Empty the bin regularly during a long run.",
     []
    ],
    [
-    "Ko se stroj ustavi, preveri zbiralnik in rezervoar. Doma odloži rudo ločeno od že predelanega materiala.",
+    "Check the output and tank once the machine stops. Store ore separately from processed material.",
     []
    ]
   ],
-  "tip": "Če ste želeli predvsem kamen ali kovino, pred zagonom izberite drug kamnolom.",
+  "tip": "For stone or metal, choose a different quarry before spending fuel.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "sulfur-quarry",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/sulfur-quarry"
+  ],
+  "route": [
+   "Map label",
+   "Tank → motor",
+   "Output bin",
+   "Ore storage"
   ]
  },
  {
   "id": "hq-m-quarry",
   "title": "HQM Quarry",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 2,
-  "req": "Diesel Fuel • na snežni lokaciji še topla oblačila",
-  "danger": "Brez lastnih stalnih znanstvenikov. Preveri temperaturo in promet okrog zbiralnika.",
-  "gain": "High Quality Metal Ore za predelavo v peči",
+  "req": "Diesel Fuel • Warm clothes in the snow",
+  "danger": "No resident scientists. Watch temperature and traffic near the bin.",
+  "gain": "High Quality Metal Ore for smelting",
   "steps": [
    [
-    "Poišči oznako HQM Quarry. Na kraju prepoznaj sod za gorivo, motor pri vrhu in posodo pod izhodom traku.",
+    "Find HQM Quarry. Identify the fuel barrel, motor at the top and container below the conveyor.",
     []
    ],
    [
-    "Dodaj dizel, po lestvi pojdi na vrh in uporabi motor. Spodaj naj nekdo preveri prvi izdelek.",
+    "Add diesel, climb the ladder and start the motor. Have a teammate check the first output below.",
     []
    ],
    [
-    "Ker je količina na videz majhna, preveri polno ime materiala. HQM Ore je nepredelana visokokakovostna kovinska ruda.",
+    "Check the item name even if the stack looks small. HQM Ore is unrefined high quality metal.",
     []
    ],
    [
-    "Po končanem ciklu poberi izdelek in ga doma pretali. Končni material razdeli glede na potrebe gradnje in izdelave.",
+    "Collect the output and smelt it at home. Split the metal between building and crafting.",
     []
    ]
   ],
-  "tip": "Za količine običajne kovine je primernejši Stone Quarry. V HQM Quarryju menija za izbiro ni.",
+  "tip": "Stone Quarry gives regular metal ore. HQM Quarry has no resource selection menu.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "hq-m-quarry",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/hq-m-quarry"
+  ],
+  "route": [
+   "HQM marker",
+   "Ladder → motor",
+   "Ore bin",
+   "Furnace"
   ]
  },
  {
   "id": "train-tunnels",
   "title": "Train Tunnels",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 3,
-  "req": "Svetilka, hrana, zdravljenje in Low Grade Fuel za voziček",
-  "danger": "Tunnel Dwellers na postajah in ob progah. Padci v jaških in premikajoča se vozila.",
-  "gain": "Podzemni prevoz med postajami in zaboji",
+  "req": "Light, food, healing supplies and Low Grade Fuel for the Work Cart",
+  "danger": "Tunnel Dwellers at stations and along tracks. Watch shafts and moving vehicles.",
+  "gain": "Underground travel and loot crates",
   "steps": [
    [
-    "Na zemljevidu označi cilj in vhod. Na površini poišči stopnice ali dvigalo z oznako podzemne železnice.",
+    "Mark the destination and entrance. Find the stairs or elevator at the Train Tunnel Entrance.",
     [
      [
       "f13_1",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/freight-transit-line",
-      "Stopnišče"
+      "Staircase"
      ],
      [
       "f13_2",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/freight-transit-line",
-      "Dvigalo"
+      "Elevator"
      ]
     ]
    ],
    [
-    "Spodaj odpri podzemni prikaz zemljevida. Primerjaj razcepe ter smer naslednje postaje in poišči vozilo na tirih.",
+    "Open the underground map below. Compare junctions with the direction of your next station and find a Work Cart.",
     [
      [
       "f13_4",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/freight-transit-line",
-      "Postaja"
+      "Station"
      ]
     ]
    ],
    [
-    "Dodaj gorivo v rezervoar vozička, sedi na voznikov sedež in preveri komande. Na razcepu pravočasno izberi smer.",
+    "Add fuel to the tank and sit in the driver’s seat. Check the controls and choose your direction before junctions.",
     [
      [
       "f13_8",
       "Facepunch Studios",
       "https://rust.facepunch.com/news/freight-transit-line",
-      "Voziček"
+      "Work Cart"
+     ],
+     [
+      "f13_8",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/freight-transit-line",
+      "Train Tunnels • Area reference"
      ]
     ]
    ],
    [
-    "Pred ciljem upočasni. Pri postaji preglej stranske ploščadi, nato izberi dvigalo ali stopnišče in preveri površinsko oznako.",
-    []
+    "Slow down before the stop. Search the platforms, take the elevator or stairs and check your surface marker.",
+    [
+     [
+      "f13_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/freight-transit-line",
+      "Train Tunnels • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Military Tunnels je ločen rdeči monument. Navaden vhod v omrežje te ne pripelje v laboratorij.",
+  "tip": "Military Tunnels is a separate red puzzle. Regular railway entrances do not lead to that lab.",
   "rad": [
-   "Po poti",
-   "Na poti preveri sosednji monument in izstopno postajo."
+   "Varies",
+   "Check nearby monuments and the station where you leave."
   ],
   "pic": [
    "f13_0",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/freight-transit-line"
+  ],
+  "route": [
+   "Surface entrance",
+   "Station map",
+   "Work Cart",
+   "Exit platform"
   ]
  },
  {
   "id": "surface-railway",
   "title": "Surface Railway",
-  "group": "Stroji in prevoz",
+  "group": "Machines & rail",
   "level": 2,
-  "req": "Low Grade Fuel • preveri, ali ima vaša mapa površinske tire",
-  "danger": "Promet na tirih, križišča in nevarnosti posameznih postaj.",
-  "gain": "Prevoz po površju in razkladanje vagonov v Train Yardu",
+  "req": "Low Grade Fuel • Check for above-ground rails on this map",
+  "danger": "Track traffic, junctions and local hazards at each stop.",
+  "gain": "Surface travel and freight unloading at Train Yard",
   "steps": [
    [
-    "Z zemljevida razberi površinski tir. Oznake Train Tunnel Entrance same po sebi ne pomenijo, da obstaja površinska proga.",
+    "Trace the surface tracks on the map. Underground entrance markers alone do not indicate surface rail.",
+    [
+     [
+      "f11_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/trainyard-unloading",
+      "Surface Railway • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Check the locomotive tank, add fuel and take the driver’s seat. Review direction and braking controls.",
     []
    ],
    [
-    "Pri lokomotivi preveri rezervoar, dodaj gorivo in se usedi na voznikov sedež. Uporabi prikazane komande za smer in zaviranje.",
-    []
+    "Check wagon connections. Slow before the Train Yard siding and align a freight wagon with the unloader.",
+    [
+     [
+      "f11_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/trainyard-unloading",
+      "Surface Railway • Area reference"
+     ]
+    ]
    ],
    [
-    "Za prevoz tovora preveri priklop vagonov. Zmanjšaj hitrost pred odcepom za Train Yard in poravnaj tovorni vagon z razkladalnikom.",
-    []
-   ],
-   [
-    "Na razkladalni postaji preveri kontrolno ploščo in njeno napajanje. Po potrditvi položaja sproži razkladanje ter preveri izhod za ustrezni tovor.",
-    []
+    "Check the unloading panel and its power. Confirm alignment, start unloading and check the matching output.",
+    [
+     [
+      "f11_2",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/trainyard-unloading",
+      "Surface Railway • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Če je lokomotiva pod razkladalnikom, prestavi vlak za dolžino vagona. Na manjših mapah celotne povezave morda ni.",
+  "tip": "If the locomotive is under the unloader, move by one wagon length. Smaller maps can lack the full network.",
   "rad": [
-   "Po poti",
-   "Na poti preveri sosednji monument in izstopno postajo."
+   "Varies",
+   "Check nearby monuments and the station where you leave."
   ],
   "pic": [
    "f11_0",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/trainyard-unloading"
+  ],
+  "route": [
+   "Surface track",
+   "Locomotive",
+   "Train Yard siding",
+   "Unloader"
   ]
  },
  {
   "id": "outpost",
   "title": "Outpost",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap za nakup, odvečne komponente in predmet za raziskovanje",
-  "danger": "Varno območje. Upoštevaj opozorila pred vstopom in preveri stanje Hostile.",
-  "gain": "Trgovine, recyclerji, miza za raziskovanje, popravila, Workbench 1",
+  "req": "Scrap for shops, spare components and an item to research",
+  "danger": "Safe zone. Check warnings and Hostile status before entering.",
+  "gain": "Shops, Recyclers, Research Table, Repair Bench and Level 1 Workbenches",
   "steps": [
    [
-    "Pred prihodom preveri obvestila o sovražnem statusu. Če je ta aktiven, počakaj zunaj. Na mapi odpri seznam prodajnih mest.",
+    "Check your status before approaching. Wait outside if Hostile. Open the map to inspect vending offers.",
+    [
+     [
+      "f27_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/the-big-qol-update",
+      "Outpost • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Find the yellow Recyclers. Test a small batch first. Safe zone recycling yields less than a green Recycler.",
     []
    ],
    [
-    "Poišči rumene recyclerje. Vloži manjšo količino in preveri izplen, saj ima recycler v varnem območju nižjo učinkovitost od zelenega.",
+    "At the Research Table, select the item and check the scrap cost before confirming. Check clothing and tools at the Repair Bench.",
     []
    ],
    [
-    "Obišči raziskovalno mizo. Izberi predmet, preveri prikazano ceno in šele nato potrdi. Na klopi za popravila preglej obrabo svoje opreme.",
-    []
-   ],
-   [
-    "Pri CZ-721 preveri nalogo za odklep točke ponovnega rojstva v Outpostu. Pred odhodom se vsi zberite pri istem izhodu.",
+    "Ask CZ-721 about unlocking an Outpost respawn point. Regroup at the same exit.",
     []
    ]
   ],
-  "tip": "Za modro kartico preveri trgovino s pripomočki in ceno na strežniku. Nakup je priročen, če so vsi bližnji zeleni prostori prazni.",
+  "tip": "Check the tools shop for a Blue Keycard and the current price. Buying one can save a run if nearby green rooms are empty.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "outpost",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/outpost"
+  ],
+  "route": [
+   "Zone edge",
+   "Yellow Recycler",
+   "Research Table",
+   "CZ-721"
   ]
  },
  {
   "id": "bandit-camp",
   "title": "Bandit Camp",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap ali blago za prodajo • za obisk kartica ni potrebna",
-  "danger": "Varno območje z varovali. Nevarnost je predvsem zunaj njegove meje.",
-  "gain": "Trgovci, recyclerja, raziskovalna miza, Workbench 1 in naloge",
+  "req": "Scrap or goods to trade • No keycard",
+  "danger": "Guarded safe zone. Watch the area outside its boundary.",
+  "gain": "Traders, Recyclers, Research Table, Level 1 Workbench and missions",
   "steps": [
    [
-    "Na mapi preveri ponudbo in smer menjave. Številka pri sliki je količina na eno menjavo, zato začni z majhno količino.",
-    []
+    "Check the offers on the map. Confirm which side of the trade you pay and try a small quantity first.",
+    [
+     [
+      "f17_0",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/the-team-update",
+      "Bandit Camp • Area reference"
+     ]
+    ]
    ],
    [
-    "Po lesenih poteh med objekti poišči prodajalca. Če načrtuješ raziskavo, prihrani dovolj scrapa tudi zanjo.",
-    []
+    "Follow the wooden paths to your vendor. Keep enough scrap for any research you plan to do.",
+    [
+     [
+      "f17_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/the-team-update",
+      "Bandit Camp • Area reference"
+     ]
+    ]
    ],
    [
-    "Obišči rumeni recycler ali raziskovalno mizo. Pri Lumberjacku preveri razpoložljive naloge in izberi takšno, ki vodi v smeri doma.",
-    []
+    "Use a yellow Recycler or Research Table. Ask the Lumberjack for missions and pick one on the way home.",
+    [
+     [
+      "f17_5",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/the-team-update",
+      "Bandit Camp • Area reference"
+     ]
+    ]
    ],
    [
-    "Pred odhodom preverite, ali ima vsak prostor za kupljene predmete. Označite izhod s kopensko povezavo.",
-    []
+    "Check that everyone can carry their purchases. Mark an exit connected to dry land.",
+    [
+     [
+      "f17_2",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/the-team-update",
+      "Bandit Camp • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Bandit Camp je uporaben za menjave. Za strani je učinkovitejši izlet do kartične sobe.",
+  "tip": "Use Bandit Camp for trading. Run a card room for Blueprint Pages.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "bandit-camp",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/bandit-camp"
+  ],
+  "route": [
+   "Map offers",
+   "Boardwalk",
+   "Lumberjack",
+   "Land exit"
   ]
  },
  {
   "id": "fishing-village",
   "title": "Fishing Village",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap, zaloga goriva in po potrebi potapljaška oprema",
-  "danger": "Varna vas. Po odhodu s pomola veljajo običajna pravila morja.",
-  "gain": "Čolni, oprema za ribolov in naloge",
+  "req": "Scrap, spare fuel and diving gear if needed",
+  "danger": "Safe village. Normal sea hazards resume beyond the dock.",
+  "gain": "Boats, fishing equipment and missions",
   "steps": [
    [
-    "Na pomolu poišči prodajalca plovil in preveri, kaj je na voljo. Pred nakupom preštej sedeže in preveri strošek goriva.",
+    "Find the boat vendor on the pier. Check availability, seats and fuel costs before buying.",
+    [
+     [
+      "f22_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Fishing Village • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Talk to the fisherman and read the mission objective. Mark the destination and your boat for offshore tasks.",
+    [
+     [
+      "f22_5",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Fishing Village • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Find your purchased boat at the marked berth. Check the tank and driver’s seat before everyone boards.",
     []
    ],
    [
-    "Pri ribiču odpri pogovor in preberi cilj naloge. Pri nalogah na morju označi lokacijo in plovilo.",
-    []
-   ],
-   [
-    "Po nakupu poišči plovilo pri označenem privezu. Preveri rezervoar in voznikov sedež, nato naj se vkrcajo še ostali.",
-    []
-   ],
-   [
-    "Označi pomol za vrnitev. Za prvi potop ostani blizu obale in se nauči preverjati čas v jeklenki.",
-    []
+    "Mark the dock for your return. Stay near shore on your first dive and check the tank timer.",
+    [
+     [
+      "f22_3",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Fishing Village • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Pred odhodom na Oil Rig preveri gorivo tudi za povratno smer. Čoln ni samodejno vezan na ekipo.",
+  "tip": "Keep enough fuel for the return from Oil Rig. A boat is not automatically reserved for your team.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "fishing-village",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/fishing-village"
+  ],
+  "route": [
+   "Boat vendor",
+   "Fisherman",
+   "Boat berth",
+   "Return dock"
   ]
  },
  {
   "id": "large-fishing-village",
   "title": "Large Fishing Village",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap, oprema za plovbo ali ribolov in prazne reže",
-  "danger": "Varna cona na kopnem in označenem delu pomola. Mejo preveri v vmesniku.",
-  "gain": "Večji pomoli, prodajalci, pomorske naloge",
+  "req": "Scrap, fishing or sailing gear and free inventory slots",
+  "danger": "Safe zone on land and the marked dock area. Check the indicator.",
+  "gain": "Larger docks, vendors and sea missions",
   "steps": [
    [
-    "Dogovorite se za konkreten pomol, saj se v večji vasi hitro razidete. Označite ga na zemljevidu.",
+    "Agree on a specific pier and mark it on the map. There are several places to meet.",
+    [
+     [
+      "f22_3",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Large Fishing Village • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Visit the boat vendor and fisherman. Compare your gear with the selected mission requirements.",
+    [
+     [
+      "f22_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Large Fishing Village • Area reference"
+     ]
+    ]
+   ],
+   [
+    "For a diving mission, check your fins, mask and tank. Remember which NPC you must return to.",
     []
    ],
    [
-    "Obiščite ponudnika čolnov in ribiča. Primerjajte opremo v inventarju z zahtevami prikazane naloge.",
-    []
-   ],
-   [
-    "Pri nalogi s potopom najprej preveri plavuti, masko in jeklenko. Če v nalogi piše, da se moraš vrniti k NPC-ju, si zapomni njegovo lokacijo.",
-    []
-   ],
-   [
-    "Po vrnitvi oddaj nalogo, preveri nagrado in pospravi gorivo. Izpluj šele, ko so vsi na pravem plovilu.",
-    []
+    "Turn in the mission, collect the reward and store your fuel. Confirm everyone is on the right boat.",
+    [
+     [
+      "f22_5",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/boat-vendor-update",
+      "Large Fishing Village • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Vas je zbirno mesto za daljše odprave. Za kartico na obali obišči Lighthouse ali Ferry Terminal.",
+  "tip": "A useful staging point for longer trips. For a coastal Green Keycard, try Lighthouse or Ferry Terminal.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "large-fishing-village",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/large-fishing-village"
+  ],
+  "route": [
+   "Meeting pier",
+   "Vendors",
+   "Dive site",
+   "Mission turn-in"
   ]
  },
  {
   "id": "ranch",
   "title": "Ranch",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap za opremo konja ali blago za menjavo",
-  "danger": "Varno območje. Zunaj ograde preveri teren in živali.",
-  "gain": "Konji, sedla in ponudba trgovcev",
+  "req": "Scrap for horse equipment or goods to trade",
+  "danger": "Safe zone. Check the terrain and wildlife beyond the fence.",
+  "gain": "Horses, saddles and trader offers",
   "steps": [
    [
-    "Vstopi v ogrado in poišči trgovca ob hlevu. Pred nakupom si oglej razpoložljive konje in ceno sedla.",
+    "Enter the enclosure and find the stable shop. Check available horses and saddle prices.",
+    [
+     [
+      "f23_0",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/stables-update",
+      "Ranch • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Choose a saddle. Use the saddle option on an available horse and inspect its inventory.",
+    [
+     [
+      "f23_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/stables-update",
+      "Ranch • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Bring horse food for a long trip. Plan a continuous route around cliffs and deep water.",
     []
    ],
    [
-    "Pri prodajalcu izberi sedlo. Pri izbranem prostem konju uporabi možnost osedlanja in preveri inventar živali.",
-    []
-   ],
-   [
-    "Za daljšo pot vzemi hrano za konja. Na zemljevidu izberi neprekinjeno pot mimo strmih sten in globoke vode.",
-    []
-   ],
-   [
-    "Doma pripravi korito in zavetje. Pred naslednjim odhodom preveri vzdržljivost konja in razpored tovora.",
-    []
+    "Prepare shelter and a trough at home. Check stamina and cargo before the next trip.",
+    [
+     [
+      "f23_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/stables-update",
+      "Ranch • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "En konj ne rešuje prevoza celotne četverice. Pred nakupom se dogovorite, kdo potrebuje prevoz.",
+  "tip": "Agree who needs a mount before buying. One horse will not carry all four players.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "ranch",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/ranch"
+  ],
+  "route": [
+   "Stable shop",
+   "Horse pen",
+   "Travel route",
+   "Home trough"
   ]
  },
  {
   "id": "large-barn",
   "title": "Large Barn",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap, volna ali blago za menjavo • za živinorejo že pripravljena ograda",
-  "danger": "Varno območje. Pri nalogah zunaj pričakuj divje živali.",
-  "gain": "Trgovec s konjsko opremo, Livestock Vendor in Hunter",
+  "req": "Scrap, wool or trade goods • Prepare a pen for livestock",
+  "danger": "Safe zone. Outdoor missions involve wildlife.",
+  "gain": "Stables Shopkeeper, Livestock Vendor and Hunter",
   "steps": [
    [
-    "Ob glavnem hlevu loči trgovca s konjsko opremo od trgovca z živino. Pri vsakem preveri seznam izdelkov in odkupa.",
+    "Locate the horse equipment seller and the livestock trader near the barn. Check what each buys and sells.",
+    [
+     [
+      "f23_2",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/stables-update",
+      "Large Barn • Area reference"
+     ]
+    ]
+   ],
+   [
+    "For livestock, check age and sale requirements. Prepare water, space and food at home first.",
     []
    ],
    [
-    "Za živinorejo preveri starost živali in pogoje odkupa. Pred nakupom doma pripravi vodo, prostor in hrano.",
+    "Ask the Hunter about missions and check target locations. Pick a route and remember the return point.",
     []
    ],
    [
-    "Pri Hunterju preveri naloge in položaj ciljev. Izberi samo eno pot in si zapomni, kam se moraš vrniti.",
-    []
-   ],
-   [
-    "Ob prodaji odraslih živali preveri vrsto nagrade. Pri nekaterih menjavah so na voljo tudi Blueprint Pages.",
-    []
+    "Check the reward before selling adult animals. Some trades can pay Blueprint Pages.",
+    [
+     [
+      "f23_3",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/stables-update",
+      "Large Barn • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Če iščeš recycler, načrtuj drugo postajo. Large Barn ga nima.",
+  "tip": "Plan another stop if you need a Recycler. Large Barn has none.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "large-barn",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/large-barn"
+  ],
+  "route": [
+   "Barn traders",
+   "Livestock Vendor",
+   "Hunter",
+   "Animal sale"
   ]
  },
  {
   "id": "apartment-complex",
   "title": "Apartment Complex",
-  "group": "Varna območja",
+  "group": "Safe zones",
   "level": 1,
-  "req": "Scrap za najemnino in nadaljnja plačila",
-  "danger": "Varna stavba. Glavni tveganji sta iztek najema in izguba shranjene opreme.",
-  "gain": "Najem sobe in začasno bivališče",
+  "req": "Scrap for the initial rental and ongoing payments",
+  "danger": "Safe building. Expired rent can cost you stored items.",
+  "gain": "A rented room and temporary accommodation",
   "steps": [
    [
-    "V avli se pogovori z receptorjem. Primerjaj proste sobe, začetno ceno in dnevni strošek.",
+    "Talk to the lobby receptionist. Compare vacant rooms, upfront prices and daily costs.",
+    [
+     [
+      "f7_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/common-ground",
+      "Apartment Complex • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Choose a room and follow the floor numbers. Check access for each teammate before moving valuables.",
+    [
+     [
+      "f7_4",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/common-ground",
+      "Apartment Complex • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Deposit scrap in the slot beside the door. Check how long your rent is paid and note the expiry time.",
     []
    ],
    [
-    "Izberi sobo in po številki poišči pravo etažo. Pred prenosom dragocenosti preveri dostop vsakega člana.",
-    []
-   ],
-   [
-    "V režo ob vratih dodaj scrap in preveri, do kdaj je najemnina poravnana. Zapiši si čas poteka.",
-    []
-   ],
-   [
-    "Pred iztekom najema odnesi pomembne predmete ali najem podaljšaj. Za predelavo materiala obišči drugo lokacijo.",
-    []
+    "Extend the rental or remove important items before expiry. Recycle elsewhere.",
+    [
+     [
+      "f7_5",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/common-ground",
+      "Apartment Complex • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Ne predvidevaj, da ima vsak član ekipe samodejen dostop. Pred odjavo naj še en soigralec preveri vrata.",
+  "tip": "Have a second player test the door before you log off. Team membership alone may not grant access.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "apartment-complex",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/apartment-complex"
+  ],
+  "route": [
+   "Reception",
+   "Room floor",
+   "Door slot",
+   "Checkout"
   ]
  },
  {
   "id": "abandoned-military-base",
   "title": "Abandoned Military Base",
-  "group": "Drugi obiski",
+  "group": "Other locations",
   "level": 4,
-  "req": "Brez kartice in varovalke • zdravljenje, voda in prostor za zaboje",
-  "danger": "Približno šest znanstvenikov. Postavitev baze se spreminja, sevanja praviloma ni.",
-  "gain": "Zaboji v šotorih, med zabojniki in v notranjih objektih",
+  "req": "No card or fuse • Healing supplies, water and loot space",
+  "danger": "About 6 scientists. Variable layout and normally no radiation.",
+  "gain": "Crates in tents, around containers and inside buildings",
   "steps": [
    [
-    "Prepoznaj puščavski kompleks z ograjo in šotori. Označi vhod, saj je razpored objektov na vsaki mapi drugačen.",
+    "Identify the fenced desert compound with tents. Mark the entrance since the layout varies between maps.",
+    [
+     [
+      "f2_0",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/mlrs-and-desert-base-update",
+      "Abandoned Military Base • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Follow the perimeter to the first tents. Check corners and crates between storage buildings.",
+    [
+     [
+      "f2_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/mlrs-and-desert-base-update",
+      "Abandoned Military Base • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Look for additional storage inside the compound. Recheck your exit after each cluster of buildings.",
     []
    ],
    [
-    "Od vhoda sledi obodu do prve skupine šotorov. Preglej vogale in zaboje med skladiščnimi objekti.",
-    []
-   ],
-   [
-    "V notranjosti poišči dodatne skladiščne prostore. Po vsaki skupini objektov preveri, kje je izbrani izhod.",
-    []
-   ],
-   [
-    "Odidite po označeni poti. Recyclerja ni, zato pred obiskom izberi še postajo za predelavo.",
+    "Leave by the marked route. Choose a separate recycling stop before returning home.",
     []
    ]
   ],
-  "tip": "To je puščavska baza na površju. Za kartično uganko s tremi barvami poišči Military Tunnels.",
+  "tip": "This desert compound is above ground. Military Tunnels has the three-color puzzle.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "abandoned-military-base",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/abandoned-military-base"
+  ],
+  "route": [
+   "Compound gate",
+   "Tent perimeter",
+   "Inner storage",
+   "Marked exit"
   ]
  },
  {
   "id": "jungle-ziggurat",
   "title": "Jungle Ziggurat",
-  "group": "Drugi obiski",
+  "group": "Other locations",
   "level": 2,
-  "req": "Brez kartice • hrana, zdravljenje in prost inventar",
-  "danger": "Brez stalnih znanstvenikov in sevanja. Tigri v podrasti, krokodili pri vodi.",
-  "gain": "Recycler, zaboji in sodi",
+  "req": "No card • Food, healing supplies and inventory space",
+  "danger": "No resident scientists or radiation. Tigers in foliage and crocodiles near water.",
+  "gain": "Recycler, crates and barrels",
   "steps": [
    [
-    "V džungli poišči veliko stopničasto kamnito piramido. Označi stran, s katere si prišel.",
+    "Find the stepped stone pyramid in the jungle. Mark the side you approached from.",
+    [
+     [
+      "f1_9",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/jungle-update",
+      "Jungle Ziggurat • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Check the lower terraces for crates and barrels. Follow the wide stairs up one side and down the other.",
+    [
+     [
+      "f1_12",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/jungle-update",
+      "Jungle Ziggurat • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Find the green Recycler along the way. Process spare components and keep Electric Fuses for later.",
     []
    ],
    [
-    "Na spodnjih terasah preglej zaboje in sode. Po širokih stopnicah pojdi po eni strani navzgor in po drugi navzdol.",
-    []
-   ],
-   [
-    "Na poti poišči zeleni recycler. Predelaj odvečne komponente in ohrani varovalke za druge lokacije.",
-    []
-   ],
-   [
-    "Vrni se na označeno stran in izberi suho pot iz džungle. Če je že temno, se izogni nepreglednim močvirjem.",
-    []
+    "Return to your marked side. Pick a dry route out and avoid dense swamps after dark.",
+    [
+     [
+      "f1_1",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/jungle-update",
+      "Jungle Ziggurat • Area reference"
+     ]
+    ]
    ]
   ],
-  "tip": "Tukaj ni običajne zelene kartice. Če je vaš cilj kartica, obiščite trgovino, svetilnik ali koče.",
+  "tip": "There is no regular Green Keycard spawn here. Try a supermarket, lighthouse or cabins.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "jungle-ziggurat",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/jungle-ziggurat"
+  ],
+  "route": [
+   "Temple base",
+   "Steps & terraces",
+   "Recycler",
+   "Dry exit"
   ]
  },
  {
   "id": "jungle-ruins",
   "title": "Jungle Ruins • A–E",
-  "group": "Drugi obiski",
+  "group": "Other locations",
   "level": 2,
-  "req": "Brez obvezne kartice • hrana in zdravljenje",
-  "danger": "Gosta vegetacija in živali. Razporeditev je odvisna od vrste ruševine.",
-  "gain": "Manjše skupine zabojev in predmetov na poti",
+  "req": "No required card • Food and healing supplies",
+  "danger": "Dense vegetation and wildlife. The layout varies by ruin.",
+  "gain": "Small groups of crates and roadside loot",
   "steps": [
    [
-    "Preveri črko ruševine na karti, če jo pregledovalnik prikaže. Različice niso zaporedne stopnje iste uganke.",
+    "Check the ruin letter if your map shows one. Letters identify variants rather than a puzzle sequence.",
     []
    ],
    [
-    "Obhodi zunanji kamniti zid in poišči odprtine pri tleh. V notranjosti preglej prehode za porušenimi bloki.",
+    "Walk around the stone wall and find ground-level openings. Search passages behind collapsed blocks.",
     []
    ],
    [
-    "Če obstajajo stopnice ali dosegljiva terasa, preveri še zgornji rob. Pazi na padce in preveri pot za sestop.",
+    "If stairs or a terrace are accessible, check the upper edge. Identify a safe descent first.",
     []
    ],
    [
-    "Vrni se do svoje oznake. Predelavo načrtuj pri Zigguratu ali ob cesti, saj je ponudba majhnih ruševin različna.",
+    "Return to your marker. Plan to recycle at the Ziggurat or a roadside monument.",
     []
    ]
   ],
-  "tip": "Če iščeš velik tempelj s predelovalnikom, na mapi izberi Jungle Ziggurat. Mala ruševina je kratek postanek.",
+  "tip": "Look for Jungle Ziggurat if you want the large temple with a Recycler.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "jungle-ruins",
    "Rustbench / Rust Tool Hub",
    "https://rusttoolhub.com/en/guides/monuments/jungle-ruins"
+  ],
+  "route": [
+   "Map marker",
+   "Wall opening",
+   "Upper terrace",
+   "Return marker"
   ]
  },
  {
   "id": "caves",
-  "title": "Caves • jame",
-  "group": "Drugi obiski",
+  "title": "Caves",
+  "group": "Other locations",
   "level": 3,
-  "req": "Dva vira svetlobe, hrana in prazen inventar za prvi ogled",
-  "danger": "Padci, slepi rovi, voda in morebitne baze drugih igralcev.",
-  "gain": "Rude in potencialne gradbene niše v nekaterih različicah",
+  "req": "Two light sources, food and an empty inventory for scouting",
+  "danger": "Drops, dead ends, water and possible player bases.",
+  "gain": "Ore and potential building pockets in some variants",
   "steps": [
    [
-    "Označi ustje na površju. Prvi obisk opravi z malo tovora. Na prikazu je Medium Cave južno od oznake Train Tunnel Entrance.",
+    "Mark the surface entrance and travel light. The example map shows Medium Cave south of the Train Tunnel Entrance marker.",
     []
    ],
    [
-    "Pri vsakem razcepu si zapomni obliko skale in smer za vrnitev. Dogovorite se, da skupina uporablja isti rov.",
+    "At each junction, remember the rock shape and the way back. Keep the team on the same branch.",
     []
    ],
    [
-    "Pred spustom v enosmerni del preveri drugo pot ven. Če naletiš na vedro oziroma dvižni jašek, naj najprej en igralec preveri delovanje.",
+    "Check the exit before any one-way drop. If there is a bucket lift, have one teammate test it first.",
     []
    ],
    [
-    "Pred selitvijo materiala prehodi celotno pot v obe smeri. Z načrtom gradnje preveri, kje igra dejansko dopušča postavitev.",
+    "Walk the route in both directions before hauling materials. Use the Building Plan to check valid placement.",
     []
    ]
   ],
-  "tip": "Oznake easy, medium in hard opisujejo različne tlorise. Za vse jame ni ene poti in ne potrebujejo barvnih kartic.",
+  "tip": "Easy, medium and hard caves have different layouts. None require colored keycards.",
   "rad": [
-   "Po poti",
-   "Na poti preveri sosednji monument in izstopno postajo."
+   "Varies",
+   "Check nearby monuments and the station where you leave."
   ],
   "pic": [
    "map",
-   "Posnetek ekipe",
+   "Team screenshot",
    null
+  ],
+  "route": [
+   "Cave mouth",
+   "Rock junctions",
+   "Lift or drop",
+   "Build pocket"
   ]
  },
  {
   "id": "water-well",
   "title": "Water Well",
-  "group": "Drugi obiski",
+  "group": "Other locations",
   "level": 1,
-  "req": "Prazna posoda za vodo • brez kartice",
-  "danger": "Nevarnosti lokalnega bioma. Običajen vodnjak ni samodejno varno območje.",
-  "gain": "Pitna voda za pot in polnjenje posod",
+  "req": "Empty water container • No keycard",
+  "danger": "Local biome hazards. Check the safe zone indicator at the well.",
+  "gain": "Drinking water for travel and refilling containers",
   "steps": [
    [
-    "Na mapi poišči Water Well. Pri trgovcu preveri ponudbo čajev in orodij.",
+    "Locate Water Well on the map. Check the vendor’s teas and tools.",
+    [
+     [
+      "f8_43",
+      "Facepunch Studios",
+      "https://rust.facepunch.com/news/power-trip",
+      "Water Well • Area reference"
+     ]
+    ]
+   ],
+   [
+    "Find the hand pump and collection basin. Use the pump until water is available.",
     []
    ],
    [
-    "Ob vodnjaku poišči ročno črpalko in zbiralni del. S pozivom za uporabo črpaj, dokler je na voljo voda.",
+    "Equip an empty container and use the fill prompt at the water. Check the contents and volume.",
     []
    ],
    [
-    "V roko vzemi prazno posodo in pri vodi uporabi možnost polnjenja. Preveri vrsto vsebine ter količino.",
-    []
-   ],
-   [
-    "Razdeli vodo med člane in dopolni zalogo pred potjo v puščavo ali na lokacijo z močnim sevanjem.",
+    "Split water among the group and refill before heading into the desert or a radiation zone.",
     []
    ]
   ],
-  "tip": "Če je zbiralnik prazen, naj en član črpa, drugi pa pri zbiralniku spremlja količino. Voda sama ne nadomesti zaščitnih oblačil.",
+  "tip": "If the basin is empty, have one player pump while another checks the level. Water cannot replace radiation protection.",
   "rad": [
-   "0 %",
-   "Običajen obisk brez dodatne zaščite pred sevanjem."
+   "0%",
+   "No additional radiation protection needed on a routine visit."
   ],
   "pic": [
    "f8_42",
    "Facepunch Studios",
    "https://rust.facepunch.com/news/power-trip"
+  ],
+  "route": [
+   "Well vendor",
+   "Hand pump",
+   "Water basin",
+   "Refill point"
   ]
  }
 ]
