@@ -1,5 +1,22 @@
 const walk=$('#walk'),catalog=$('#catalog')
 Object.assign(items,itemCatalog.extra)
+// Starter-wipe recommendations take priority over broad category defaults.
+const starterAdvice={
+ 'door.hinged.metal':['Recycle','Recycle a loot spare for Metal Fragments','Fits a standard doorway. Install it if your starter still needs a door. Once your entrance is covered, recycle loose spares to fund locks, tools or a workbench.'],
+ gears:['Keep','Save 2 per planned Garage Door','Also needed for Water Pumps, Chainsaws and Wind Turbines. Put these in the component box before sorting the rest.'],
+ metalspring:['Keep','Save for your next weapon craft','Used in several weapon recipes. Keep your early springs alongside weapon bodies and recycle extras after checking your planned recipes.'],
+ metalpipe:['Keep','Save a small stack for recipes','Used in several weapon and tool recipes. Save the first few and recycle the overflow if you need Scrap or High Quality Metal.'],
+ fuse:['Keep','Keep 1–2 for your next puzzle','Powers keycard rooms. If you have no monument run planned, recycle extras for Scrap.']
+}
+for(const key of ['riflebody','smgbody','semibody']){
+ starterAdvice[key]=['Keep','Keep the first few','Weapon crafting component. Save it until you know which weapons you can craft. Recycle surplus after checking your recipes.']
+}
+for(const key of ['carburetor1','crankshaft1','piston1','sparkplug1','valve1']){
+ starterAdvice[key]=['Recycle','Recycle early unless you are fixing a car now','Low Quality modular car engine part. Its main use is getting a compatible engine running. Recycle it for materials if you have no car project.']
+}
+for(const [key,advice] of Object.entries(starterAdvice)){
+ items[key].splice(2,3,...advice)
+}
 const localGear=new Set(itemCatalog.local)
 function gear(key){
  const category=itemCatalog.icons[key]
@@ -60,7 +77,7 @@ function yields(key){
 function recyclerControls(){
  return '<div class="calc"><label>Recycler<select class="machine">'+modes.map((t,i)=>'<option value="'+i+'" '+(i===mode?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Quantity<input class="amount" type="number" min="1" max="9999" step="1" value="'+qty+'"></label></div>'
 }
-function advice(t){return '<span class="decision '+t+'">'+(t==='Spare'?'Keep some':t==='Recycle'?'Recycle extras':t)+'</span>'}
+function advice(t){return '<span class="decision '+t+'">'+(t==='Spare'?'Keep some':t==='Recycle'?'Recycle first':t)+'</span>'}
 function showGear(k){
  const [name,g,t,stock,desc]=items[k]
  const crafts=recipeUses(k).map(([title,count])=>'<span>'+title+' <b>× '+count+'</b></span>').join('')
@@ -69,7 +86,7 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>PvE field notes</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle extras</dt><dd>Usually a good Recycler candidate once you have any spares you need.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Bank weapon bodies, springs and gears. Recycle low-quality car parts and spare loot you cannot use right away. Keep a fuse if a keycard run is next.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Use</dt><dd>Equip, place or consume it when it fits your plans.</dd><dt>Keep</dt><dd>Save it for crafting, upgrades or your next run.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
@@ -83,7 +100,7 @@ function renderItems(){
  $('#moreItems').hidden=list.length<=shown
  $('#matches').textContent=list.length+' of '+allItems.length+' items'
  $('#onlyYield').classList.toggle('on',hasYield)
- $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process','Use'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle extras'}[t]||t||'All decisions')+'</button>').join('')
+ $('#decisions').innerHTML=['','Keep','Spare','Recycle','Process','Use'].map(t=>'<button data-decision="'+t+'" class="'+(choice===t?'on':'')+'">'+({Spare:'Keep some',Recycle:'Recycle first'}[t]||t||'All decisions')+'</button>').join('')
  $('.itemGrid').innerHTML=list.slice(0,shown).map(([k,[name,g,t,stock,desc]])=>'<button class="itemBox" data-item="'+k+'"><span class="itemHead">'+gear(k)+'<span><strong>'+name+'</strong>'+advice(t)+'</span></span><span class="stock">'+stock+'</span><span>'+desc+'</span>'+'<span class="yield" data-output="'+k+'">'+yields(k)+'</span>'+'</button>').join('')||'<div class="empty">No items match these filters. <button id="resetItems">Clear filters</button> <a href="https://rusthelp.com/items" target="_blank" rel="noopener">Full item directory ↗</a></div>'
 }
 document.addEventListener('input',e=>{
