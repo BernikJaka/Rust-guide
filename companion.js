@@ -2,6 +2,7 @@ const walk=$('#walk'),catalog=$('#catalog')
 Object.assign(items,itemCatalog.extra)
 // Starter-wipe recommendations take priority over broad category defaults.
 const starterAdvice={
+ roadsigns:['Spare','Save 4 for Jacket, Kilt and Gloves','Road Sign Jacket uses 2 signs, Kilt uses 1 and Gloves use 1. Recycle surplus after setting aside enough for planned armor.'],
  'door.hinged.metal':['Recycle','Recycle a loot spare for Metal Fragments','Fits a standard doorway. Install it if your starter still needs a door. Once your entrance is covered, recycle loose spares to fund locks, tools or a workbench.'],
  gears:['Keep','Save 2 per planned Garage Door','Also needed for Water Pumps, Chainsaws and Wind Turbines. Put these in the component box before sorting the rest.'],
  metalspring:['Keep','Save for your next weapon craft','Used in several weapon recipes. Keep your early springs alongside weapon bodies and recycle extras after checking your planned recipes.'],
@@ -65,9 +66,9 @@ for(const [key,item] of Object.entries(items)){
   starterAdvice[key]=['Keep',goal||'Save the first usable unit for your base',item[4]]
   continue
  }
- const yieldsMaterials=Array.isArray(itemCatalog.returns[key])&&itemCatalog.returns[key].some(row=>row.some(([material])=>priorityMaterials.includes(material)))
- if(!starterAdvice[key]&&yieldsMaterials&&!['Resources','Food','Medical','Access','Tools','Travel & tools'].includes(item[1])){
-  starterAdvice[key]=['Recycle','Recycle early if you have no immediate use',item[4]]
+ const recyclable=Array.isArray(itemCatalog.returns[key])
+ if(!starterAdvice[key]&&recyclable&&itemCatalog.extra[key]&&item[2]==='Use'){
+  starterAdvice[key]=['Spare','Save if you have a use or a planned recipe',item[4]]
  }
 }
 for(const [key,advice] of Object.entries(starterAdvice)){
@@ -82,7 +83,7 @@ for(const key of roadsideRecycle){
  items[key][2]='Recycle'
  items[key][3]='Recycle on an early roadside run unless you need it now'
 }
-for(const key of ['hazmatsuit.arcticsuit','ballistic.legarmor','ballistic.vest','ballistic.helmet','shoes.boots']){
+for(const key of ['hazmatsuit.arcticsuit','ballistic.legarmor','ballistic.vest','ballistic.helmet','shoes.boots','metal.plate.torso','metal.facemask','roadsign.jacket','roadsign.kilt','roadsign.gloves','metal.facemask.icemask','metal.plate.torso.icevest','vest.metal.cobalt']){
  if(!items[key])continue
  items[key][2]='Keep'
  items[key][3]='Save as usable protective gear'
@@ -162,7 +163,7 @@ function showGear(k){
 }
 function itemPage(){
  document.title='Items & Recycler • Rust Guide'
- catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Looting roadside barrels and crates? Keep usable weapons, ammo, boots, Arctic Suits, armor and backpacks. Save weapon bodies, springs and gears, plus a fuse for your next keycard run. Start the Recycler with low-quality car parts and spare components. Recycle found Armored Doors, Ladder Hatches, Key Locks, Wooden Ladders, Stone Fireplaces, Rocks and Kayaks unless you need them now. Common roadside loot appears first below.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
+ catalog.innerHTML='<div class="row"><div><small>Early-wipe PvE</small><h1>Items & Recycler</h1></div>'+recyclerControls()+'</div><p>Look up loot to see what the Recycler gives back and whether to save it. Select an item for uses and known recipes.</p><p><strong>First recycler trip</strong> · Looting roadside barrels and crates? Keep usable weapons, ammo, boots, Arctic Suits, backpacks, Metal Chest Plates, Metal Facemasks and Road Sign armor. Save weapon bodies, springs and gears, plus a fuse for your next keycard run. Start the Recycler with low-quality car parts and spare components. Recycle found Armored Doors, Ladder Hatches, Key Locks, Wooden Ladders, Stone Fireplaces, Rocks and Kayaks unless you need them now. Common roadside loot appears first below.</p><div class="tools"><input type="search" id="lookup" aria-label="Search items" placeholder="Try gears, tarp, HQM, garage door …"><select id="category" aria-label="Item category"><option value="">All categories</option>'+[...new Set(allItems.map(([,a])=>a[1]))].map(g=>'<option>'+g+'</option>').join('')+'</select></div><details class="recyclerLegend" open><summary>What the labels mean</summary><dl><dt>Keep</dt><dd>Save it and use it when you need it. Keep your benches and storage for the base.</dd><dt>Keep some</dt><dd>Reserve enough for planned recipes. Recycle the rest if you need materials.</dd><dt>Recycle first</dt><dd>Good early scrap or materials. Save one only if you have an immediate use.</dd><dt>Process</dt><dd>Cook, smelt or refine it using the equipment in the item notes.</dd></dl></details><nav id="decisions"></nav><div class="row"><strong id="matches" aria-live="polite"></strong><button id="onlyYield">Recyclable only</button></div><p class="credit">Estimated output at full condition. Fractions are averages, so a single run may give more or less. Server settings may change yields. <a href="https://github.com/LehaSex/rust-game-icons" target="_blank" rel="noopener">Source ↗</a></p><div class="itemGrid"></div><button id="moreItems" hidden>Show more items</button>'
  $('#lookup').value=needle;$('#category').value=category
  $('#lookup').oninput=e=>{needle=e.target.value;shown=48;renderItems()}
  $('#category').onchange=e=>{category=e.target.value;shown=48;renderItems()}
