@@ -67,3 +67,21 @@ document.onclick=e=>{
 modal.addEventListener('click',e=>{if(e.target.closest('a'))modal.close()})
 route()
 
+
+document.addEventListener('click',async event=>{
+ const button=event.target.closest('[data-copy]')
+ if(!button)return
+ const value=document.getElementById(button.dataset.copy)
+ const status=document.getElementById('join-status')
+ try{
+  await navigator.clipboard.writeText(value.textContent)
+  status.textContent='Copied.'
+ }catch{
+  const range=document.createRange()
+  range.selectNodeContents(value)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  status.textContent='Text selected. Copy it manually.'
+ }
+})
