@@ -81,19 +81,13 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 .seaSection ol{padding-left:22px}
 .seaSection li+li{margin-top:9px}
 .seaSection p:last-child{margin-bottom:0}
-.seaBoat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
-.seaPlan{background:#152528;border:1px solid #476264;border-radius:8px;padding:14px}
-.seaBow{text-align:center;color:var(--green);font-weight:700;margin:7px 0}
-.seaDeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:6px;border:1px solid #738a88;border-radius:12px 12px 5px 5px}
-.seaDeck div{background:#2c3d41;border:1px solid #4f686b;border-radius:4px;padding:10px 6px;min-height:44px;text-align:center;font-size:14px;font-weight:600}
-.seaDeck .seaCovered{background:#294b43;border-color:#70a895}
-.seaList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 16px}
-.seaList dt{font-weight:700}
-.seaList dd{margin:0;color:var(--muted)}
+.seaTeas{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 12px}
+.seaTeas :is(th,td){padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.seaTeas thead{background:#151b1e;color:var(--green)}
 .seaIcons{list-style:none;padding:0}
 .seaIcons li{display:flex;align-items:flex-start;gap:10px}
 .seaIcons img{width:38px;height:38px;object-fit:contain;background:#151b1e;border-radius:5px}
-@media(max-width:680px){.seaBoat{grid-template-columns:1fr;gap:14px}.seaList{grid-template-columns:1fr;gap:3px}.seaList dd+dt{margin-top:6px}}
+@media(max-width:480px){.seaTeas{font-size:13px}.seaTeas :is(th,td){padding:6px 4px}}
 .roadsideColumns h3{margin:0;font-size:16px}
 .roadsideColumns ul{padding-left:19px;margin:6px 0 0;font-size:14px}
 .roadsideColumns li+li{margin-top:5px}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Monument Guide</title>
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>GUIDE</span></a><button id="info">Cards & RAD</button><button id="stars" aria-label="Favorites">☆ <span>Favorites</span></button></div><nav id="sections" class="wrap" aria-label="Guide sections"><a href="#">Monuments</a><a href="#progression">Progression</a><a href="#items">Items &amp; Recycler</a><a href="#deep-sea">Deep Sea</a></nav></header>
 <main class="wrap">
 <section id="home"><section class="roadsideQuick" aria-labelledby="join-title">
@@ -28,78 +28,60 @@
   <div class="hero seaHero">
     <small>Rust PC · PvE · Five players</small>
     <h1 id="deep-sea-title">Deep Sea</h1>
-    <p>Build a 2 × 4 motor-sailer, pack for cold water, and get the crew home with the loot.</p>
+    <p>Pack for five, stay warm on the water, and watch the return window.</p>
     <nav class="flex" aria-label="Deep Sea guide">
-      <a class="btn" href="#deep-sea/boat">Boat plan</a>
-      <a class="btn" href="#deep-sea/materials">Materials</a>
       <a class="btn" href="#deep-sea/gear">Packing list</a>
+      <a class="btn" href="#deep-sea/warmth">Cold &amp; warmth</a>
       <a class="btn" href="#deep-sea/route">Entry &amp; exit</a>
     </nav>
   </div>
 
-  <section class="step seaSection" id="sea-boat">
-    <div class="seaBoat">
-      <div>
-        <h2>Build the 2 × 4 motor-sailer</h2>
-        <ol>
-          <li>Place a <strong>Boat Building Station</strong> in deep water. Open the <strong>Boat Building Plan</strong> and snap together eight square Boat Hull pieces in two columns and four rows.</li>
-          <li>Mount the anchor and sail toward the bow, the steering wheel in the open middle, and the Small Boat Engine at the stern. Keep the sail and engine as close to the centerline as placement allows.</li>
-          <li>In the third row, snap a Boat Wall to each outer edge and add two Boat Floors above as the roof. Leave the passage open at both ends. Put the campfire and boxes to the sides so the crew can walk through.</li>
-          <li>Mount the Small Ramp on the open middle row. Set the steering wheel code, fuel the engine, and test steering, anchoring and reboarding from the water near shore.</li>
-        </ol>
-        <p>Use the sail to cruise. Save the engine for docking, escaping scientist boats, and getting to the exit on time. For a first island loot run, the crew can leave the cannon at home.</p>
-      </div>
-      <figure class="seaPlan">
-        <figcaption>Top view · Each cell is one square hull piece</figcaption>
-        <div class="seaBow">↑ Bow</div>
-        <div class="seaDeck">
-          <div>Sail</div><div>Anchor</div>
-          <div>Steering wheel</div><div>Open deck → Ramp</div>
-          <div class="seaCovered">Campfire</div><div class="seaCovered">Loot boxes</div>
-          <div>Open stern</div><div>Engine</div>
-        </div>
-        <figcaption>The shaded row has two roof tiles. Positions within each row are approximate. Center the sail and engine where the game allows.</figcaption>
-      </figure>
-    </div>
-    <p class="credit">Building and handling reference · <a href="https://rust.facepunch.com/news/naval/">Facepunch Naval Update</a></p>
-  </section>
-
-  <section class="step seaSection" id="sea-materials">
-    <h2>Boat building materials</h2>
-    <p><strong>Build total:</strong> 4,270 Wood, 216 Low Grade Fuel, 2 Tarp, 2 Rope, 2 Gears, and 5 High Quality Metal. Pack extra fuel and materials for the trip.</p>
-    <dl class="seaList">
-      <dt>Station + Plan</dt><dd>220 Wood, 1 Tarp</dd>
-      <dt>8 Boat Hulls + 2 Boat Walls + 2 Boat Floors</dt><dd>3,300 Wood, 166 Low Grade Fuel</dd>
-      <dt>Steering Wheel + Anchor</dt><dd>350 Wood</dd>
-      <dt>Sail</dt><dd>150 Wood, 1 Tarp</dd>
-      <dt>Small Boat Engine</dt><dd>50 Low Grade Fuel, 2 Gears, 5 High Quality Metal · Workbench Level 2</dd>
-      <dt>Small Ramp</dt><dd>250 Wood, 2 Rope</dd>
-    </dl>
-    <p class="credit">Add a Camp Fire, two boxes, and a Hammer separately. The total excludes blueprint unlocks, fuel for sailing, and repair supplies. Check your in-game recipes on a modded server. <a href="https://rusthelp.com/world/playerboat">Block and fuel data</a> · <a href="https://wiki.facepunch.com/rust/item/smallengine">Engine recipe</a></p>
-  </section>
-
   <section class="step seaSection" id="sea-gear">
-    <h2>Packing list</h2>
+    <h2>Packing list for five</h2>
+    <p><b>Group total:</b> 5 Wetsuits or Arctic Suits, 10 warming teas (Pure tier or better), one Camp Fire with wood, and spare Low Grade Fuel.</p>
     <div class="roadsideColumns">
       <div>
         <h3>Each player</h3>
         <ul class="seaIcons">
-          <li><img src="gear/diving.wetsuit.webp" alt="" loading="lazy"><span><b>1 Wetsuit.</b> Keeps you dry in water. Wear compatible outer armor such as a Metal Chest Plate and Road Sign Kilt, plus a helmet.</span></li>
-          <li><span><b>2 Pure Warming Teas.</b> Each gives +15°C for one real hour. Drink one if the cold starts affecting you and keep the second in reserve.</span></li>
-          <li><span><b>Weapon, ammo, meds, food and drinking water.</b> Bring bandages and syringes for scientist encounters. Leave room for loot.</span></li>
+          <li><img src="gear/diving.wetsuit.webp" alt="" loading="lazy"><span><b>1 waterproof outfit.</b> Wetsuit with a helmet, boots, gloves and compatible outer armor such as a Metal Chest Plate and Road Sign Kilt. An Arctic Suit is a warmer full-body option.</span></li>
+          <li><span><b>2 warming teas.</b> Pack a Milky Pure for the crossing and a Creamy Pure for the coldest stretch. Two regular Pure Warming Teas work as a simpler loadout.</span></li>
+          <li><span><b>Weapon, ammo, 4 syringes, 4 bandages, food and drinking water.</b> Use the med counts as a starting loadout for a first PvE trip.</span></li>
         </ul>
       </div>
       <div>
         <h3>Shared boat supplies</h3>
         <ul class="seaIcons">
-          <li><img src="gear/lowgradefuel.webp" alt="" loading="lazy"><span><b>500 Low Grade Fuel for the engine, plus a reserve in a box.</b> A full tank gives about 21 minutes of continuous running at the published rate. Use the sail between stops.</span></li>
-          <li><img src="gear/hammer.webp" alt="" loading="lazy"><span><b>Hammer, spare wood and Low Grade Fuel.</b> Keep repair materials and wood for the campfire aboard.</span></li>
+          <li><img src="gear/lowgradefuel.webp" alt="" loading="lazy"><span><b>Full engine tank plus spare Low Grade Fuel.</b> Keep enough in reserve for the return.</span></li>
+          <li><img src="gear/campfire.webp" alt="" loading="lazy"><span><b>Camp Fire and a stack of spare wood.</b> Light it on deck if your boat allows placement. Bring a Hammer and repair materials too.</span></li>
           <li><img src="gear/diving.tank.webp" alt="" loading="lazy"><span><b>For anyone diving:</b> bring a filled Diving Tank, Diving Fins and Diving Mask.</span></li>
         </ul>
       </div>
     </div>
-    <p><b>Cold-weather total for five:</b> 5 Wetsuits and 10 Pure Warming Teas. The Wetsuit occupies the shirt and pants slots, with outer chest and leg armor slots still available.</p>
-    <p class="credit"><a href="https://wiki.rustclash.com/item/wetsuit">Wetsuit waterproofing</a> · <a href="https://wiki.facepunch.com/rust/Clothing_Slots">Armor slots</a> · <a href="https://wiki.facepunch.com/rust/item/purewarmingtea">Tea duration</a></p>
+    <p class="credit"><a href="https://wiki.rustclash.com/item/wetsuit">Wetsuit waterproofing</a> · <a href="https://wiki.facepunch.com/rust/Clothing_Slots">Armor slots</a> · <a href="https://rust.facepunch.com/news/arctic-update">Arctic Suit</a></p>
+  </section>
+
+  <section class="step seaSection" id="sea-warmth">
+    <h2>How much warmth do we need?</h2>
+    <p><b>Aim for +10°C or warmer on your HUD.</b> Cold damage starts below +1°C, and normal comfort healing needs at least +10°C. At full wetness you can lose about 34°C from your temperature calculation, so put your waterproof gear on before anyone jumps in.</p>
+    <h3>Warming teas</h3>
+    <table class="seaTeas">
+      <thead><tr><th scope="col">Tea</th><th scope="col">Boost</th><th scope="col">Min. temp.</th><th scope="col">Duration</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Basic</th><td>+5°C</td><td>−15°C</td><td>20 min</td></tr>
+        <tr><th scope="row">Advanced</th><td>+9°C</td><td>−8°C</td><td>45 min</td></tr>
+        <tr><th scope="row">Pure</th><td>+13°C</td><td>0°C</td><td>60 min</td></tr>
+        <tr><th scope="row">Milky Pure</th><td>+13°C</td><td>0°C</td><td>90 min</td></tr>
+        <tr><th scope="row">Creamy Pure</th><td>+17°C</td><td>0°C</td><td>48 min</td></tr>
+      </tbody>
+    </table>
+    <p>Durations are real-time minutes. Use one warming tea at a time. Even a Pure-tier tea can leave you at 0°C when conditions are bad. Mix Pure from four Advanced Warming Teas, then add 3 Milk for Milky Pure or 3 Cream for Creamy Pure.</p>
+    <h3>If someone is already freezing</h3>
+    <ol>
+      <li><b>Get out of the water.</b> If the HUD shows <b>Wet</b>, get back on deck and dry by a lit Camp Fire. Stay close to the fire. Its heat fades over about 2.5 meters.</li>
+      <li><b>Drink your warming tea and watch the HUD.</b> Use Creamy Pure for the biggest short-term boost, then wait near the fire for your temperature to recover.</li>
+      <li><b>Still cold while dry?</b> Add Wool Armor Inserts to compatible gear with empty slots, or swap to an Arctic Suit. If the crew keeps losing health, warm up before the next stop or head back through the portal.</li>
+    </ol>
+    <p class="credit"><a href="https://rust.wiki/survival-mechanics">Cold damage, wetness and heat radius</a> · <a href="https://rustomize.com/en/guides/rust-teas">Tea values from the November 2026 game data</a> · <a href="https://rust.facepunch.com/news/printed_and_polished/">Wool Armor Inserts</a></p>
   </section>
 
   <section class="step seaSection" id="sea-route">
