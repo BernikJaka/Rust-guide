@@ -1,4 +1,4 @@
-const walk=$('#walk'),catalog=$('#catalog')
+const walk=$('#walk'),catalog=$('#catalog'),deepSea=$('#deep-sea')
 Object.assign(items,itemCatalog.extra)
 // Starter-wipe recommendations take priority over broad category defaults.
 const starterAdvice={
@@ -200,14 +200,26 @@ document.addEventListener('click',e=>{
 })
 function extraRoute(){
  const [tab,id,step]=location.hash.slice(1).split('/')
- const isWalk=tab==='progression',isItems=tab==='items'
- document.querySelectorAll('#sections a').forEach((a,i)=>a.classList.toggle('active',i===(isWalk?1:isItems?2:0)))
- walk.hidden=!isWalk;catalog.hidden=!isItems
- if(!isWalk&&!isItems)return false
+ const isWalk=tab==='progression',isItems=tab==='items',isSea=tab==='deep-sea'
+ const section=isWalk||isItems||isSea?'#'+tab:'#'
+ document.querySelectorAll('#sections a').forEach(a=>{
+  const active=a.getAttribute('href')===section
+  a.classList.toggle('active',active)
+  if(active)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ })
+ walk.hidden=!isWalk;catalog.hidden=!isItems;deepSea.hidden=!isSea
+ if(!isWalk&&!isItems&&!isSea)return false
  if(modal.open)modal.close()
  home.hidden=view.hidden=true
  if(isWalk)stagePage(Math.max(0,chapters.findIndex(c=>c[0]===id)),Number(step))
- else {itemPage();window.scrollTo(0,0)}
+ else if(isItems){itemPage();window.scrollTo(0,0)}
+ else {
+  document.title='Deep Sea • Rust Guide'
+  const target=document.getElementById('sea-'+id)
+  if(target)target.scrollIntoView()
+  else window.scrollTo(0,0)
+ }
  return true
 }
 extraRoute()
