@@ -81,13 +81,13 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 .seaSection ol{padding-left:22px}
 .seaSection li+li{margin-top:9px}
 .seaSection p:last-child{margin-bottom:0}
-.seaTeas{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 12px}
-.seaTeas :is(th,td){padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-.seaTeas thead{background:#151b1e;color:var(--green)}
+.seaTable{width:100%;max-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 12px}
+.seaTable :is(th,td){padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.seaTable thead{background:#151b1e;color:var(--green)}
 .seaIcons{list-style:none;padding:0}
 .seaIcons li{display:flex;align-items:flex-start;gap:10px}
 .seaIcons img{width:38px;height:38px;object-fit:contain;background:#151b1e;border-radius:5px}
-@media(max-width:480px){.seaTeas{font-size:13px}.seaTeas :is(th,td){padding:6px 4px}}
+@media(max-width:480px){.seaTable{font-size:13px}.seaTable :is(th,td){padding:6px 4px}}
 .roadsideColumns h3{margin:0;font-size:16px}
 .roadsideColumns ul{padding-left:19px;margin:6px 0 0;font-size:14px}
 .roadsideColumns li+li{margin-top:5px}

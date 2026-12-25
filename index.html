@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#131719"><title>Rust • Monument Guide</title>
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <header><div class="wrap bar"><a href="#" class="logo"><i>///</i> RUST <span>GUIDE</span></a><button id="info">Cards & RAD</button><button id="stars" aria-label="Favorites">☆ <span>Favorites</span></button></div><nav id="sections" class="wrap" aria-label="Guide sections"><a href="#">Monuments</a><a href="#progression">Progression</a><a href="#items">Items &amp; Recycler</a><a href="#deep-sea">Deep Sea</a></nav></header>
 <main class="wrap">
 <section id="home"><section class="roadsideQuick" aria-labelledby="join-title">
@@ -31,6 +31,7 @@
     <p>Pack for five, stay warm on the water, and watch the return window.</p>
     <nav class="flex" aria-label="Deep Sea guide">
       <a class="btn" href="#deep-sea/gear">Packing list</a>
+      <a class="btn" href="#deep-sea/loadout">Armor &amp; inserts</a>
       <a class="btn" href="#deep-sea/warmth">Cold &amp; warmth</a>
       <a class="btn" href="#deep-sea/route">Entry &amp; exit</a>
     </nav>
@@ -43,7 +44,7 @@
       <div>
         <h3>Each player</h3>
         <ul class="seaIcons">
-          <li><img src="gear/diving.wetsuit.webp" alt="" loading="lazy"><span><b>1 waterproof outfit.</b> Wetsuit with a helmet, boots, gloves and compatible outer armor such as a Metal Chest Plate and Road Sign Kilt. An Arctic Suit is a warmer full-body option.</span></li>
+          <li><img src="gear/diving.wetsuit.webp" alt="" loading="lazy"><span><b>1 waterproof outfit.</b> Use the <a href="#deep-sea/loadout">layered Wetsuit kit</a> below or wear an Arctic Suit on its own.</span></li>
           <li><span><b>2 warming teas.</b> Pack a Milky Pure for the crossing and a Creamy Pure for the coldest stretch. Two regular Pure Warming Teas work as a simpler loadout.</span></li>
           <li><span><b>Weapon, ammo, 4 syringes, 4 bandages, food and drinking water.</b> Use the med counts as a starting loadout for a first PvE trip.</span></li>
         </ul>
@@ -60,11 +61,41 @@
     <p class="credit"><a href="https://wiki.rustclash.com/item/wetsuit">Wetsuit waterproofing</a> · <a href="https://wiki.facepunch.com/rust/Clothing_Slots">Armor slots</a> · <a href="https://rust.facepunch.com/news/arctic-update">Arctic Suit</a></p>
   </section>
 
+  <section class="step seaSection" id="sea-loadout">
+    <h2>Wetsuit armor &amp; Wool Inserts</h2>
+    <p>For a first run with armor, put <b>one Wool Armor Insert in the Metal Chest Plate and one in the Road Sign Kilt</b>. Wear Leather Gloves for warmth and use regular Boots. The Wetsuit replaces your shirt and pants.</p>
+    <table class="seaTable">
+      <thead><tr><th scope="col">Slot</th><th scope="col">Equip</th><th scope="col">Wool inserts</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Head</th><td>Wolf Headdress + Bandana Mask</td><td>0</td></tr>
+        <tr><th scope="row">Base layer</th><td>Wetsuit</td><td>0</td></tr>
+        <tr><th scope="row">Chest armor</th><td>Metal Chest Plate</td><td>1</td></tr>
+        <tr><th scope="row">Leg armor</th><td>Road Sign Kilt</td><td>1</td></tr>
+        <tr><th scope="row">Hands</th><td>Leather Gloves</td><td>0</td></tr>
+        <tr><th scope="row">Feet</th><td>Boots</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>Check that the chest plate and kilt each have an empty insert slot. If you need replacements, use a Crafting Quality Tea before crafting for better slot rolls. Each insert costs <b>20 Wool</b> at a Level 1 Workbench and adds <b>4 cold-protection points</b>. Two per player is <b>10 inserts and 200 Wool for five players</b>.</p>
+    <h3>Cold protection compared</h3>
+    <table class="seaTable">
+      <thead><tr><th scope="col">Outfit</th><th scope="col">Wool inserts</th><th scope="col">Cold protection</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Wetsuit kit above</th><td>0</td><td>≈ 26%</td></tr>
+        <tr><th scope="row">Wetsuit kit above</th><td>2 · One per armor piece</td><td>≈ 34%</td></tr>
+        <tr><th scope="row">Wetsuit kit above</th><td>4 · Two per armor piece</td><td>≈ 42%</td></tr>
+        <tr><th scope="row">Arctic Suit</th><td>0</td><td>≈ 33%</td></tr>
+        <tr><th scope="row">Arctic Suit</th><td>2 · Requires two slots</td><td>≈ 41%</td></tr>
+      </tbody>
+    </table>
+    <p>Both suits are waterproof. Cold protection is a gear stat and the HUD temperature is measured separately in °C. With zero insert slots, the Arctic Suit has more cold protection than the metal-armored Wetsuit kit. If you already have a <b>Ballistic Vest and Ballistic Leg Armour</b>, you can use them in place of the plate and kilt for <b>about 36% cold protection with zero inserts</b>.</p>
+    <p class="credit">Rounded outfit totals use vanilla Cold Exposure values divided by six. <a href="https://rustlite.com/wiki/clothing/metal-chest-plate">Cold stat calculation</a> · <a href="https://wiki.facepunch.com/rust/Clothing_Slots">Layering</a> · <a href="https://wiki.rustclash.com/item/wool-armor-insert">Wool insert stats</a> · <a href="https://wiki.rustclash.com/item/arctic-suit">Arctic Suit stats</a> · <a href="https://rustlite.com/wiki/clothing/ballistic-vest">Ballistic Vest</a> · <a href="https://rustlite.com/wiki/clothing/ballistic-leg-armour">Ballistic Leg Armour</a></p>
+  </section>
+
   <section class="step seaSection" id="sea-warmth">
     <h2>How much warmth do we need?</h2>
     <p><b>Aim for +10°C or warmer on your HUD.</b> Cold damage starts below +1°C, and normal comfort healing needs at least +10°C. At full wetness you can lose about 34°C from your temperature calculation, so put your waterproof gear on before anyone jumps in.</p>
     <h3>Warming teas</h3>
-    <table class="seaTeas">
+    <table class="seaTable">
       <thead><tr><th scope="col">Tea</th><th scope="col">Boost</th><th scope="col">Min. temp.</th><th scope="col">Duration</th></tr></thead>
       <tbody>
         <tr><th scope="row">Basic</th><td>+5°C</td><td>−15°C</td><td>20 min</td></tr>
