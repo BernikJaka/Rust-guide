@@ -74,6 +74,10 @@ dialog{background:#202729;color:inherit;border:1px solid #526267;border-radius:1
 .roadsideQuick h2{margin:0 0 10px}
 .roadsideColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 
+.photoFrame{position:relative;display:block;width:fit-content;max-width:100%;margin-inline:auto}
+.photoFrame img{display:block;width:auto;max-width:100%;height:auto}
+.photoMarker{position:absolute;width:clamp(22px,8%,82px);aspect-ratio:1;border:2px solid #ffca67;border-radius:50%;box-shadow:0 0 0 2px #151719;transform:translate(-50%,-50%);pointer-events:none}
+
 .seaHero{background:linear-gradient(90deg,#172629,#172629bf),url(img/harbor-large.webp) center 52%/cover}
 .seaHero nav{margin-bottom:0}
 .seaSection{scroll-margin:16px}

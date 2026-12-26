@@ -249,11 +249,18 @@ const data = [
   "level": 2,
   "req": "No card needed • Low Grade Fuel for the crane",
   "danger": "No radiation or scientists. Watch for moving machinery and drops.",
-  "gain": "Green Keycard, Recycler, car shredder",
+  "gain": "Diesel Fuel, Green Keycard, Recycler, car shredder",
   "steps": [
    [
-    "Follow the path between scrap piles to the raised work area. Check the workbench for a Green Keycard.",
+    "From the dirt-road entrance, check the bushes against the concrete wall on your right for Diesel Fuel. Then follow the path between scrap piles to the raised work area and check the workbench for a Green Keycard.",
     [
+     [
+      "junkyard-diesel-entrance",
+      "Item Level Gaming",
+      "https://itemlevel.net/rust-all-diesel-barrel-spawn-locations-complete-2026-guide/#junkyard-diesel-barrel-spawns",
+      "Diesel check 1. Bushes beside the concrete wall and red fence at the dirt-road entrance.",
+      [[55, 57]]
+     ],
      [
       "0_2",
       "Rustafied",
@@ -263,8 +270,30 @@ const data = [
     ]
    ],
    [
-    "Circle the outer piles and search the containers. Recycle before starting work with the crane.",
-    []
+    "On the raised deck, look at the right corner of the white container across from the keycard shack. At the covered recycler platform, check the railing beside the dirt mound. Finally, go down to the outer fence and look behind the steel support under the overhanging deck. Check all four spots including the entrance. Junkyard diesel shares barrel spawns, so the spots can be empty or hold ordinary barrels.",
+    [
+     [
+      "junkyard-diesel-container",
+      "Item Level Gaming",
+      "https://itemlevel.net/rust-all-diesel-barrel-spawn-locations-complete-2026-guide/#junkyard-diesel-barrel-spawns",
+      "Diesel check 2. Right corner of the white container, with the keycard shack on your left.",
+      [[51, 54]]
+     ],
+     [
+      "junkyard-diesel-recycler",
+      "Item Level Gaming",
+      "https://itemlevel.net/rust-all-diesel-barrel-spawn-locations-complete-2026-guide/#junkyard-diesel-barrel-spawns",
+      "Diesel check 3. Railing beside the dirt mound under the recycler platform canopy.",
+      [[47, 65]]
+     ],
+     [
+      "junkyard-diesel-under-platform",
+      "Item Level Gaming",
+      "https://itemlevel.net/rust-all-diesel-barrel-spawn-locations-complete-2026-guide/#junkyard-diesel-barrel-spawns",
+      "Diesel check 4. Behind the steel support under the outer deck, along the fence path.",
+      [[39, 39]]
+     ]
+    ]
    ],
    [
     "Find the magnet crane, add fuel and check the controls shown in the cab. Pick a suitable wreck.",
@@ -286,8 +315,8 @@ const data = [
    "https://rusttoolhub.com/en/guides/monuments/junkyard"
   ],
   "route": [
-   "Scrap piles",
-   "Outer containers",
+   "Entrance diesel",
+   "Deck and fence diesel",
    "Magnet crane",
    "Car shredder"
   ]
@@ -582,7 +611,7 @@ const data = [
   "level": 2,
   "req": "Green Keycard + 1 Electric Fuse • 11% radiation protection for the climb",
   "danger": "No scientists. Watch for falls from pipes and pockets of radiation.",
-  "gain": "Blue Keycard, 1 Blueprint Page, Recycler and a separate climb",
+  "gain": "Blue Keycard, 1 Blueprint Page, Diesel Fuel, Recycler and a separate climb",
   "steps": [
    [
     "Stay at ground level. Find the small metal shack beside the pipes and ladder at the usual starting point for the climb.",
@@ -596,16 +625,50 @@ const data = [
     ]
    ],
    [
-    "Insert the fuse in the wall box. Go outside and activate the timer on the exterior wall.",
-    []
-   ],
-   [
-    "Find the second metal shack near the fuel tanks. Swipe green, take the Blue Keycard and check the room by the Recycler.",
-    []
-   ],
-   [
-    "For the roof, return to the big pipes. Walk up to the outer platform, follow the passages through the sphere and take the ladders up.",
+    "Insert the fuse in the wall box inside the first shack. Walk around the back of that same shack and flip the switch on the outside wall.",
     [
+     [
+      "dome-fuse-shack",
+      "Repepan",
+      "https://www.price-shopping.com/entry/post-42696/",
+      "First shack. Put an Electric Fuse in the wall box visible through the doorway."
+     ],
+     [
+      "dome-fuse-switch",
+      "Repepan",
+      "https://www.price-shopping.com/entry/post-42696/",
+      "Turn on the switch on the back of the first shack."
+     ]
+    ]
+   ],
+   [
+    "Find the second metal shack near the fuel tanks. Swipe green and walk straight in. Check the floor in front of the yellow-topped Recycler for up to two Diesel Fuel pickups, then grab the Blue Keycard and Blueprint Page.",
+    [
+     [
+      "dome-green-door",
+      "Repepan",
+      "https://www.price-shopping.com/entry/post-42696/",
+      "Second shack near the fuel tanks. Swipe the Green Keycard at this door."
+     ],
+     [
+      "dome-diesel-recycler",
+      "Repepan",
+      "https://www.price-shopping.com/entry/post-42696/",
+      "Diesel in the green room. One barrel can sit in the aisle, with another just behind it by the Recycler.",
+      [[59, 62], [68, 51]]
+     ]
+    ]
+   ],
+   [
+    "For the roof, return to the big pipes and walk up to the outer platform. On the second platform inside the sphere, look along the railing beside the corrugated metal panels for a possible open Diesel Fuel pickup. Follow the remaining passages and ladders up to the roof crates.",
+    [
+     [
+      "dome-diesel-platform",
+      "Item Level Gaming",
+      "https://itemlevel.net/rust-all-diesel-barrel-spawn-locations-complete-2026-guide/#dome-diesel-barrel-barrel-spawns",
+      "Optional climb pickup. Second platform inside the sphere, beside the corrugated panels along the railing.",
+      [[49, 58]]
+     ],
      [
       "f20_4",
       "Facepunch Studios",
@@ -627,9 +690,9 @@ const data = [
   ],
   "route": [
    "Pipe ladder",
-   "Fuse & timer",
-   "Tank-side shack",
-   "Roof climb"
+   "Fuse & switch",
+   "Green room diesel",
+   "Climb diesel and roof"
   ]
  },
  {

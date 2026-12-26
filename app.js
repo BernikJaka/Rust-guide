@@ -19,8 +19,10 @@ function draw(){
  $('#filters').innerHTML=['',...new Set(data.map(m=>m.group))].map(g=>'<button data-g="'+g+'" class="'+(group==g?'on':'')+'">'+(g||'All')+'</button>').join('')
  $('#grid').innerHTML=list.map(m=>'<div class="tile"><a href="#'+m.id+'"><img loading="lazy" alt="" src="img/'+m.pic[0]+'.webp"><small class="'+color(m)+'">'+m.group+'</small><strong class="name">'+m.title+'</strong><div class="flex">'+tags(m)+'</div></a><button class="star" aria-label="Favorite '+m.title+'" aria-pressed="'+star(m)+'" data-star="'+m.id+'">'+(star(m)?'★':'☆')+'</button></div>').join('')||'<div class="empty">No results. <button id="clear">Clear filters</button></div>'
 }
-function picture([id,author,url,caption],name){
- return '<figure><button class="photo" data-zoom="'+id+'"><img class="'+(caption?'':'cover')+'" alt="'+(caption||name)+'" src="img/'+id+'.webp"></button><figcaption>'+(caption?caption+' · ':'')+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+author+' ↗</a>':author)+'</figcaption></figure>'
+function picture([id,author,url,caption,markers],name){
+ const image='<img class="'+(caption?'':'cover')+'" alt="'+(caption||name)+'" src="img/'+id+'.webp">'
+ const frame=markers?'<span class="photoFrame">'+image+markers.map(([x,y])=>'<span class="photoMarker" aria-hidden="true" style="left:'+x+'%;top:'+y+'%"></span>').join('')+'</span>':image
+ return '<figure><button class="photo" data-zoom="'+id+'">'+frame+'</button><figcaption>'+(caption?caption+' · ':'')+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+author+' ↗</a>':author)+'</figcaption></figure>'
 }
 const icons=[
  [/boat|dock|pier|sea|shore|berth|ship|stern|hull|port|beach|pool/i,'M3 19H37L30 28H10ZM12 19V10H25L30 19M17 10V5M3 33Q8 29 13 33T23 33T33 33'],
@@ -55,7 +57,7 @@ document.onclick=e=>{
  const b=e.target.closest('button')
  if(e.target==modal||e.target.closest('.close'))return modal.close()
  if(!b)return
- if(b.dataset.zoom)return popup('<img alt="Enlarged screenshot" src="img/'+b.dataset.zoom+'.webp">',true)
+ if(b.dataset.zoom)return popup(b.querySelector('.photoFrame')?.outerHTML||'<img alt="Enlarged screenshot" src="img/'+b.dataset.zoom+'.webp">',true)
  if(b.dataset.star){let id=b.dataset.star;stars=stars.includes(id)?stars.filter(x=>x!=id):stars.concat(id);save();if(current()){detail(current());mapRoute();return}}
  if(b.hasAttribute('data-g'))group=b.dataset.g
  if(b.id=='stars'){fav=!fav;group='';q.value='';if(location.hash!=='#guides'){location.hash='guides';return}$('#guides').scrollIntoView()}
